@@ -31,6 +31,11 @@ const EXTRA = {
   <p class="nb-hint">{zh
     ? '一次性例外：以下五道（2026-11-12 考）没有场次编号，经 owner 2026-11-13 批准按 launch 账本证据进新榜；新榜收录规则原文不变，不构成先例。'
     : 'One-time exception: the five lanes below (sat 2026-11-12) carry no sitting code and were admitted to the new board on the launch-ledger evidence by owner approval of 2026-11-13; the new-board rule itself is unchanged and this is not a precedent.'}</p>
+  <p class="nb-hint">{zh ? (
+    <Fragment>2026-11-19 更正：A-13854d9d、A-d9b79b46 两案在 8 格上由负改为胜（考场判的是被损坏的答案，原文离线重判，不重考）。<a href="https://github.com/getaskclaw/amber/blob/main/docs/corrections-2026-11-19-w46-raw-answer.md" target="_blank" rel="noopener">更正公告</a></Fragment>
+  ) : (
+    <Fragment>Correction 2026-11-19: on cases A-13854d9d and A-d9b79b46, 8 results change from fail to pass (the exam room graded damaged answers; the original answers were re-graded offline, no sitting re-run). <a href="https://github.com/getaskclaw/amber/blob/main/docs/corrections-2026-11-19-w46-raw-answer.en.md" target="_blank" rel="noopener">Correction notice</a></Fragment>
+  )}</p>
   <div class="nb-scroll">
     <table class="nb-table">
       <thead><tr>
