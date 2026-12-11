@@ -103,24 +103,32 @@ const repos = [
 >
   <Picker lang="en">
     <section slot="top" class="cost-cut glass" id="cost-cut" aria-labelledby="cost-cut-title">
-      <p class="cc-kicker">PILOT SLOTS OPEN · 2-WEEK ENGAGEMENT</p>
-      <h2 id="cost-cut-title">LLM Inference Cost-Reduction Sprint</h2>
-      <p class="cc-lead">
-        For Series A and B AI teams spending $30k–$200k/mo on Bedrock, Vertex, or OpenAI: cut unit token COGS 25%–45%
-        inside existing cloud credits and DPA, with zero live proxy in production and zero raw prompts leaving your VPC.
-        Start with our zero-dependency offline SHA-256 telemetry script (O(1) RAM) for a 48h waste heatmap; if headroom
-        is real, we deliver prefix-cache and same-cloud tiering PRs validated on 200 hard edge cases for $15k–$20k
-        ($3.5k refundable kickoff, 100% money back if verified savings fall under 25%).
-      </p>
-      <p class="cc-proof">
-        Origin observation: across 14 production agent replays below, models tied at 19/24 still spanned 8.06M tokens (72 min) to 20.06M tokens (2.9 hrs).
-      </p>
-      <Fragment set:html="<!--email_off-->" />
-      <div class="cc-actions">
-        <a class="cc-btn" href="mailto:chase@askclaw.dev?subject=LLM%20Inference%20Cost-Reduction%20Sprint">Request local probe / pilot slot →</a>
-        <a class="cc-mail" href="mailto:chase@askclaw.dev">chase@askclaw.dev</a>
+      <div class="cc-grid">
+        <div class="cc-main">
+          <p class="cc-kicker">PILOT SLOTS OPEN · 2-WEEK SPRINT</p>
+          <h2 id="cost-cut-title">Cut LLM inference costs without switching providers</h2>
+          <p class="cc-sub">For Series A/B AI teams spending $30k–$200k/mo on Bedrock, Vertex AI, or OpenAI.</p>
+          <ul class="cc-list">
+            <li><b>48h offline VPC probe</b> — Zero-dependency stdlib Python script (O(1) RAM, SHA-256 chunk hashes only). No live proxy; no raw prompts leave your cloud.</li>
+            <li><b>Target 25%–45% unit cost drop in 2 weeks</b> — Prefix-cache and same-cloud tiering PRs validated on 200 hard edge cases inside existing cloud credits &amp; DPA.</li>
+            <li><b>$15k–$20k fixed scope</b> — $3,500 refundable kickoff; 100% money back if verified unit savings fall below 25% (metric &amp; quality guardrails locked in SOW).</li>
+          </ul>
+          <Fragment set:html="<!--email_off-->" />
+          <div class="cc-actions">
+            <a class="cc-btn" href="mailto:chase@askclaw.dev?subject=Offline%20inference%20waste%20probe">Request the offline probe →</a>
+            <a class="cc-btn-sec" href={route('/probe/inference_waste_probe.py')} target="_blank" rel="noopener">Inspect probe source (.py)</a>
+            <a class="cc-mail" href="mailto:chase@askclaw.dev">chase@askclaw.dev</a>
+          </div>
+          <Fragment set:html="<!--/email_off-->" />
+          <p class="cc-meta"><b>Investors:</b> know a portco spending $30k+/mo on LLM APIs? An intro to their CTO is enough. · Run by Chase (<a href="https://github.com/getaskclaw" target="_blank" rel="noopener">github.com/getaskclaw</a>)</p>
+        </div>
+        <aside class="cc-aside" aria-label="Benchmark motivation">
+          <p class="cc-aside-kicker">ENGINEERING MOTIVATION</p>
+          <p class="cc-stat">8.06M vs 20.06M tokens</p>
+          <p class="cc-aside-copy">Across 14 production agent replays below, models tied at 19/24 still ranged from 72 min to 2.9 hrs (2.5× token burn).</p>
+          <p class="cc-aside-note">Benchmark variance motivates the audit; customer savings are measured on your own logs and 200-case gate.</p>
+        </aside>
       </div>
-      <Fragment set:html="<!--/email_off-->" />
     </section>
     <div class="crab-guide" role="group" aria-label="Hero guide" slot="beside">
       <div class="fact-rail" aria-label="AMBER current facts">

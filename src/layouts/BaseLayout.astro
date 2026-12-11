@@ -123,6 +123,6 @@ const structuredData = {
     <main id="main-content">
       <slot />
     </main>
-    <ChatDrawer lang={lang} />
+    {lang !== 'en' && <ChatDrawer lang={lang} />}
   </body>
 </html>

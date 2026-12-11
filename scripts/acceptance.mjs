@@ -155,8 +155,27 @@ const results = [];
 let failed = false;
 
 try {
-  // 10-day EN-only sprint: /en/ hides .language-toggle and langMemory is disabled to prevent Caddy 302 loop
-  // results.push(await verifyLanguage(browser, baseUrl));
+  // EN-only outreach window regression check (replaces bidirectional verifyLanguage)
+  {
+    const ctx = await browser.newContext();
+    try {
+      await ctx.addInitScript(() => localStorage.setItem('askclaw-lang', 'zh-CN'));
+      const enPage = await ctx.newPage();
+      await enPage.goto(`${baseUrl}/en/`, { waitUntil: 'networkidle' });
+      if (new URL(enPage.url()).pathname !== `${basePrefix}/en/`) throw new Error(`Expected /en/ without redirect loop, got ${enPage.url()}`);
+      if (!await enPage.locator('#cost-cut').isVisible()) throw new Error('#cost-cut banner not visible on /en/');
+      if (await enPage.locator('a[href^="mailto:chase@askclaw.dev"]').count() < 1) throw new Error('Missing mailto:chase@askclaw.dev on /en/');
+      const probeHref = await enPage.locator('a[href$="/probe/inference_waste_probe.py"]').getAttribute('href');
+      if (!probeHref) throw new Error('Missing probe source link on /en/');
+      const probeRes = await enPage.request.get(new URL(probeHref, baseUrl).href);
+      if (probeRes.status() !== 200) throw new Error(`Probe script HTTP ${probeRes.status()}`);
+      if (await enPage.locator('.chat-widget').count() !== 0) throw new Error('.chat-widget must be hidden on /en/');
+      if (await enPage.locator('.language-toggle').count() !== 0) throw new Error('.language-toggle must be hidden on /en/');
+      results.push({ enOnlyOutreachCheck: true });
+    } finally {
+      await ctx.close();
+    }
+  }
   for (const route of routes) {
     const isRankRoute = route === '/rank/' || route === '/en/rank/';
     // The home pages (zh and en) are the model picker.
