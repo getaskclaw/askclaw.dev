@@ -449,3 +449,19 @@ html { transition: background-color .4s; }
 .multi-lane h3 { margin: 0 0 4px; font-size: 1rem; }
 .multi-lane .hint { margin: 0 0 6px; font-size: .86rem; color: var(--sub, #607d8b); }
 .multi-lane ul { margin: 0; padding-left: 18px; line-height: 1.8; font-size: .92rem; }
+
+/* ---------- 10-day B2B sprint banner + restrained EN small-sample tag ---------- */
+.cost-cut { padding: 24px 28px; display: grid; gap: 10px; }
+.cc-kicker { margin: 0; font-family: var(--f-data); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--sea); text-transform: uppercase; }
+.cost-cut h2 { margin: 0; font-family: var(--f-display); font-size: clamp(22px, 2.8vw, 30px); line-height: 1.18; font-weight: 800; color: var(--ink); }
+.cc-lead { margin: 0; font-size: 15px; line-height: 1.58; color: var(--ink); max-width: 78ch; }
+.cc-proof { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); font-variant-numeric: tabular-nums; padding-top: 6px; border-top: 1px solid var(--rim-low); }
+.cc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 4px; }
+.cc-btn { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; background: var(--sea); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); transition: transform .2s, opacity .2s; }
+.cc-btn:hover { opacity: .92; transform: translateY(-1px); }
+.cc-btn:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.cc-mail { font-family: var(--f-data); font-size: 13.5px; color: var(--sea); text-decoration: underline; text-underline-offset: 3px; }
+#pick-app[lang="en"] .tiny { font-size: 11px; color: var(--ink-soft); border-color: rgba(23, 32, 43, 0.22); }
+@media (max-width: 560px) {
+  .cost-cut { padding: 20px 18px; }
+}

@@ -145,7 +145,7 @@ export const I18N = {
     chipsAria: 'Work types', presetsLabel: 'Common mixes',
     presets: [['build,ops', 'Backend work'], ['build,ops,ui-build', 'Full-stack work'], ['ui-build,vision', 'Frontend and visuals']], clearPreset: 'Clear', groupPreset: '{name} (all)',
     search: 'Find a model or vendor', noscript: 'Filters, compare and details need JavaScript; below are the full tiers by total score.',
-    legendAria: 'Legend', lgPass: 'Pass', lgFail: 'Fail', lgHeld: 'Held (no win, no loss)', lgFew: 'few cases, high chance', lgFewTag: '1 case',
+    legendAria: 'Legend', lgPass: 'Pass', lgFail: 'Fail', lgHeld: 'Held (no win, no loss)', lgFew: 'small sample', lgFewTag: '1 case',
     tbLabel: 'Within a tier, order by', sameHead: 'Same model, {n} lanes: ', sameEnd: ' →', naCell: 'NA',
     sibNote: 'Same model · {n} lanes, same total · differ in time/tokens', sibWeeks: '/test week ({weeks})', repoLink: 'Results repo', pageLink: 'Every case →', pageLinkLong: 'Every case and history →', providerLink: 'All lanes of this provider →', clear: 'Clear', compare: 'Compare', totop: 'Back to top',
   },

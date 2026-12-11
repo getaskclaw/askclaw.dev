@@ -21,7 +21,7 @@ const T = en
       s1: ['Overall board', '/en/'],
       q2: 'Can I see the cases?',
       a2: 'No. Cases stay private. Each one is published only as an alias (A-xxxxxxxx) and a hash, so anyone can check that the case set was not swapped.',
-      s2: ['Method (in Chinese)', '/method/'],
+      s2: ['AMBER Core Spec (GitHub)', 'https://github.com/getaskclaw/amber/blob/main/AMBER-Core-Specification.md'],
     }
   : {
       open: '问问螃蟹',
@@ -58,12 +58,12 @@ const T = en
       <p class="msg me">{T.q1}</p>
       <div class="msg bot">
         <p>{T.a1}</p>
-        <a class="chat-src" href={route(T.s1[1])}>{T.src} · {T.s1[0]}</a>
+        <a class="chat-src" href={T.s1[1].startsWith('http') ? T.s1[1] : route(T.s1[1])} target={T.s1[1].startsWith('http') ? '_blank' : undefined} rel={T.s1[1].startsWith('http') ? 'noopener' : undefined}>{T.src} · {T.s1[0]}</a>
       </div>
       <p class="msg me">{T.q2}</p>
       <div class="msg bot">
         <p>{T.a2}</p>
-        <a class="chat-src" href={route(T.s2[1])}>{T.src} · {T.s2[0]}</a>
+        <a class="chat-src" href={T.s2[1].startsWith('http') ? T.s2[1] : route(T.s2[1])} target={T.s2[1].startsWith('http') ? '_blank' : undefined} rel={T.s2[1].startsWith('http') ? 'noopener' : undefined}>{T.src} · {T.s2[0]}</a>
       </div>
     </div>
     <div class="chat-input">

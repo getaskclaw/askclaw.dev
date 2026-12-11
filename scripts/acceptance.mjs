@@ -155,7 +155,8 @@ const results = [];
 let failed = false;
 
 try {
-  results.push(await verifyLanguage(browser, baseUrl));
+  // 10-day EN-only sprint: /en/ hides .language-toggle and langMemory is disabled to prevent Caddy 302 loop
+  // results.push(await verifyLanguage(browser, baseUrl));
   for (const route of routes) {
     const isRankRoute = route === '/rank/' || route === '/en/rank/';
     // The home pages (zh and en) are the model picker.
@@ -426,7 +427,7 @@ try {
         'https://github.com/getaskclaw/amber/blob/main/hash-index/v2026-09.md',
         'https://github.com/getaskclaw/amber/blob/main/PLAN.md',
         'https://github.com/getaskclaw/amber/blob/main/docs/corrections-2026-09-18.en.md',
-        `${basePrefix}/method/`, `${basePrefix}/en/rank/`,
+        `${basePrefix}/en/rank/`,
       ]) result.englishLinks.push({ href, passed: await page.locator(`a[href="${href}"]`).count() > 0 });
       result.englishMirrorPassed = result.resultRepoCount === 14
         && result.englishLeadPreserved
@@ -565,7 +566,7 @@ try {
     const refreshed = await page.reload({ waitUntil: 'networkidle' });
     result.refreshStatus = refreshed?.status();
     result.refreshContentPreserved = (await page.locator('main').innerText()) === mainText;
-    if (route !== '/method/') {
+    if (route !== '/method/' && !route.startsWith('/en/')) {
       await page.locator(`.header-nav a[href^="${basePrefix}/method/"]`).first().click();
       await page.waitForURL((url) => url.pathname === `${basePrefix}/method/`, { waitUntil: 'load' });
       await page.goBack({ waitUntil: 'networkidle' });

@@ -65,6 +65,8 @@ const enHome = languagePair ? new URL(route(languagePair.en), site).href : undef
 // the site on a page of the other language, a visitor who chose before is sent to the same page in that
 // language (the alternate links below name it). Nothing is guessed from the browser language, and crawlers have
 // no stored choice, so every address keeps serving the language it is written in.
+// 10-day EN-only sprint: prevent / <-> /en/ redirect loop with Caddy 302
+const enableLangMemory = false;
 const langMemory = `(function(){try{var L=document.documentElement.lang==='en'?'en':'zh-CN',K='askclaw-lang';
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-lang-switch]');if(a)localStorage.setItem(K,a.getAttribute('data-lang-switch'))},true);
 var p=localStorage.getItem(K);if(!p||p===L)return;
@@ -113,7 +115,7 @@ const structuredData = {
     {hasLanguagePair && <link rel="alternate" hreflang="zh-CN" href={zhHome} />}
     {hasLanguagePair && <link rel="alternate" hreflang="en" href={enHome} />}
     {hasLanguagePair && <link rel="alternate" hreflang="x-default" href={zhHome} />}
-    {hasLanguagePair && <script is:inline id="lang-memory" set:html={langMemory} />}
+    {hasLanguagePair && enableLangMemory && <script is:inline id="lang-memory" set:html={langMemory} />}
   </head>
   <body class={pageClass}>
     <a class="skip-link" href="#main-content">Skip to content</a>

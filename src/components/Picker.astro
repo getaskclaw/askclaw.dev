@@ -79,6 +79,7 @@ const sortButtons = [['time', T.sortTime, 'true'], ['tok', T.sortTok, 'false'], 
   </div>
 
   <div class="page" id="pick-app" lang={lang === 'en' ? 'en' : 'zh-CN'} data-axes={JSON.stringify(rawAxes)} data-site={JSON.stringify(siteData)} style={`--slots: ${slots}`}>
+    <slot name="top" />
     <section class="ask glass" aria-labelledby="ask-title">
       <div class="ask-main">
       <div class="ask-head">

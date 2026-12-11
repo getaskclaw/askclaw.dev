@@ -65,7 +65,7 @@ const questions = [
     question: 'Can this board itself be trusted?',
     preview: 'Sealed, clean-room, hash-checkable.',
     cue: 'Read the spec',
-    href: route('/method/'),
+    href: 'https://github.com/getaskclaw/amber/blob/main/AMBER-Core-Specification.md',
     ariaLabel: 'Can this board itself be trusted? Sealed, clean-room, hash-checkable. Read the spec and the evidence chain.',
   },
 ] as const;
@@ -102,6 +102,24 @@ const repos = [
   pageClass="picker-page"
 >
   <Picker lang="en">
+    <section slot="top" class="cost-cut glass" id="cost-cut" aria-labelledby="cost-cut-title">
+      <p class="cc-kicker">PILOT SLOTS OPEN · 2-WEEK ENGAGEMENT</p>
+      <h2 id="cost-cut-title">LLM Inference Cost-Reduction Sprint</h2>
+      <p class="cc-lead">
+        For Series A and B AI teams spending $30k–$200k/mo on Bedrock, Vertex, or OpenAI: cut unit token COGS 25%–45%
+        inside existing cloud credits and DPA, with zero live proxy in production and zero raw prompts leaving your VPC.
+        Start with our zero-dependency offline SHA-256 telemetry script (O(1) RAM) for a 48h waste heatmap; if headroom
+        is real, we deliver prefix-cache and same-cloud tiering PRs validated on 200 hard edge cases for $15k–$20k
+        ($3.5k refundable kickoff, 100% money back if verified savings fall under 25%).
+      </p>
+      <p class="cc-proof">
+        Origin observation: across 14 production agent replays below, models tied at 19/24 still spanned 8.06M tokens (72 min) to 20.06M tokens (2.9 hrs).
+      </p>
+      <div class="cc-actions">
+        <a class="cc-btn" href="mailto:chase@askclaw.dev?subject=LLM%20Inference%20Cost-Reduction%20Sprint">Request local probe / pilot slot →</a>
+        <a class="cc-mail" href="mailto:chase@askclaw.dev">chase@askclaw.dev</a>
+      </div>
+    </section>
     <div class="crab-guide" role="group" aria-label="Hero guide" slot="beside">
       <div class="fact-rail" aria-label="AMBER current facts">
         <span class="fact-dot" aria-hidden="true"></span>
@@ -114,7 +132,7 @@ const repos = [
       <h2 id="more-title">Or start with one of these</h2>
       <div class="question-grid" aria-label="Four public data entry points">
         {questions.map((entry) => (
-          <a class={`question-entry question-entry-${entry.tone}`} href={entry.href} aria-label={entry.ariaLabel}>
+          <a class={`question-entry question-entry-${entry.tone}`} href={entry.href} aria-label={entry.ariaLabel} target={entry.href.startsWith('http') ? '_blank' : undefined} rel={entry.href.startsWith('http') ? 'noopener' : undefined}>
             <span class="question-meta"><span class="question-dot" aria-hidden="true"></span><span>{entry.code}</span></span>
             <span class="question-copy"><span class="question">{entry.question}</span><span class="preview">{entry.preview}</span></span>
             <span class="edge-cue"><span class="cue-mark" aria-hidden="true">{entry.code === 'D' ? '#' : '•'}</span>{entry.cue}</span>
