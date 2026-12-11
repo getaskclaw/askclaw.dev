@@ -291,7 +291,7 @@ function spy() {
 }
 ctxSum.addEventListener('click', () => { const o = ctx.classList.toggle('open'); ctxSum.setAttribute('aria-expanded', String(o)); });
 // the bar appears once the question panel has scrolled away
-new IntersectionObserver(([e]) => { ctx.classList.toggle('on', !e.isIntersecting); if (e.isIntersecting) ctx.classList.remove('open', 'hide'); }, { rootMargin: '-40px 0px 0px 0px' })
+new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 40; ctx.classList.toggle('on', show); if (!show) ctx.classList.remove('open', 'hide'); }, { rootMargin: '-40px 0px 0px 0px' })
   .observe(document.querySelector('.ask'));
 // on phones it tucks away while scrolling down and returns on any upward scroll
 let lastY = scrollY, ticking = false;
