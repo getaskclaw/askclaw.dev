@@ -6,18 +6,18 @@ const notes = [
   {
     href: '/en/notes/prompt-cache-misses/',
     title: 'The Multi-Model Cache Paradox: 42.4% of Uncached Tokens Came from Model Switching',
-    desc: 'Decomposing 104.79M uncached input tokens (out of 794.6M over 24h inside a 3.05B-token 8-day corpus): cross-model switching burned ~3× more uncached tokens than genuinely new input.',
+    desc: 'We checked 104.79M uncached input tokens from the last 24 hours (inside a 3.05B-token 8-day log). Model switching used 2.98x as many uncached tokens as real new input.',
     date: '2026-12-12',
-    meta: '3.05B 8-day corpus · 794.6M 24h slice',
+    meta: '3.05B 8-day log · 794.6M last 24h',
   },
 ];
 ---
 <BaseLayout
   lang="en"
-  title="Notes — AskClaw"
-  description="AskClaw engineering notes and production telemetry beyond the AMBER benchmark."
+  title="Notes | AskClaw"
+  description="AskClaw engineering notes and real production logs beyond the AMBER benchmark."
   canonicalPath="/en/notes/"
-  keywords="AskClaw, engineering notes, LLM prompt caching, agent telemetry, AMBER benchmark"
+  keywords="AskClaw, engineering notes, LLM prompt caching, agent logs, AMBER benchmark"
   schemaName="AskClaw Engineering Notes"
   schemaInLanguage="en"
 >
@@ -25,7 +25,7 @@ const notes = [
     <section class="hero">
       <p class="eyebrow">AskClaw / NOTES</p>
       <h1>Notes</h1>
-      <p class="lede">Systems telemetry and engineering notes beyond the benchmark.</p>
+      <p class="lede">Real logs and engineering notes beyond the benchmark.</p>
     </section>
     <section class="notes-list">
       {notes.map((n) => (
