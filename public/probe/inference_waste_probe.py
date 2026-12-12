@@ -17,9 +17,11 @@ import hashlib
 import hmac
 import json
 import math
+import os
 import random
 import re
 import secrets
+import stat
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -30,9 +32,10 @@ MAX_RAW_SECTION_CHARS = 4_194_304  # 4 MB safety bound per section before blob f
 MAX_INSPECT_CHARS = 262_144        # 256 KB post-folding inspection budget per request
 MAX_RECORD_CHARS = 16_777_216      # 16 MB max single JSON element in streaming array mode
 STREAM_CHUNK_CHARS = 262_144
+PROBE_VERSION = "3.1.0"
 MAX_WORKFLOWS = 500
-MAX_SEEN_PREFIXES = 100_000
-MAX_SEEN_CHUNKS = 200_000
+MAX_GLOBAL_PREFIXES = 250_000      # Global cap across ALL workflows (< ~35 MB)
+MAX_GLOBAL_CHUNKS = 400_000        # Global cap across ALL workflows (< ~55 MB)
 RESERVOIR_SIZE = 2048
 KV_CACHE_TTL_SEC = 300.0           # Standard 5-minute prompt-cache TTL
 
@@ -83,15 +86,20 @@ MODEL_PRICE_PATTERNS: tuple[tuple[re.Pattern[str], float, float, float, str], ..
     (re.compile(r"(?<![a-z0-9])gpt[-_.]?4\.1(?![-_.]?(?:mini|nano)|[a-z0-9])", re.I), 2.00, 0.50, 8.00, "flagship_mid"),
     (re.compile(r"(?<![a-z0-9])gpt[-_.]?4o[-_.]?mini(?![a-z0-9])", re.I), 0.15, 0.075, 0.60, "economy"),
     (re.compile(r"(?<![a-z0-9])gpt[-_.]?4o(?![-_.]?mini|[a-z0-9])", re.I), 2.50, 1.25, 10.00, "flagship_mid"),
+    (re.compile(r"(?<![a-z0-9])gpt[-_.]?4[-_.]?turbo(?![a-z0-9])", re.I), 10.00, 10.00, 30.00, "flagship_mid"),
+    (re.compile(r"(?<![a-z0-9])gpt[-_.]?4(?![-_.]?(?:o|turbo|\.1)|[a-z0-9])", re.I), 30.00, 30.00, 60.00, "flagship_mid"),
+    (re.compile(r"(?<![a-z0-9])gpt[-_.]?3\.5[-_.]?turbo(?![a-z0-9])", re.I), 0.50, 0.50, 1.50, "economy"),
     (re.compile(r"(?<![a-z0-9])o1[-_.]?pro(?![a-z0-9])", re.I), 150.00, 75.00, 600.00, "flagship_mid"),
     (re.compile(r"(?<![a-z0-9])o1(?![-_.]?(?:pro|mini)|[a-z0-9])", re.I), 15.00, 7.50, 60.00, "flagship_mid"),
     (re.compile(r"(?<![a-z0-9])o3[-_.]?pro(?![a-z0-9])", re.I), 20.00, 5.00, 80.00, "flagship_mid"),
     (re.compile(r"(?<![a-z0-9])o3(?![-_.]?(?:pro|mini)|[a-z0-9])", re.I), 2.00, 0.50, 8.00, "flagship_mid"),
     (re.compile(r"(?<![a-z0-9])o[134][-_.]?mini(?![a-z0-9])", re.I), 1.10, 0.275, 4.40, "economy"),
-    (re.compile(r"gemini[-_.]?2\.5[-_.]?pro", re.I), 1.25, 0.31, 10.00, "flagship_mid"),
-    (re.compile(r"gemini[-_.]?2\.[05][-_.]?flash[-_.]?lite", re.I), 0.075, 0.018, 0.30, "economy"),
-    (re.compile(r"gemini[-_.]?2\.5[-_.]?flash", re.I), 0.15, 0.0375, 0.60, "economy"),
+    (re.compile(r"gemini[-_.]?(?:2\.5|3(?:\.\d+)?)[-_.]?pro", re.I), 1.25, 0.31, 10.00, "flagship_mid"),
+    (re.compile(r"gemini[-_.]?(?:2\.[05]|3(?:\.\d+)?)[-_.]?flash[-_.]?lite", re.I), 0.075, 0.018, 0.30, "economy"),
+    (re.compile(r"gemini[-_.]?(?:2\.5|3(?:\.\d+)?)[-_.]?flash", re.I), 0.15, 0.0375, 0.60, "economy"),
     (re.compile(r"gemini[-_.]?2\.0[-_.]?flash", re.I), 0.10, 0.025, 0.40, "economy"),
+    (re.compile(r"gemini[-_.]?1\.5[-_.]?pro", re.I), 1.25, 0.3125, 5.00, "flagship_mid"),
+    (re.compile(r"gemini[-_.]?1\.5[-_.]?flash", re.I), 0.075, 0.01875, 0.30, "economy"),
     (re.compile(r"deepseek[-_.]?(?:r1|reasoner)", re.I), 0.55, 0.14, 2.19, "economy"),
     (re.compile(r"deepseek", re.I), 0.27, 0.07, 1.10, "economy"),
     (re.compile(r"nova[-_.]?premier", re.I), 2.50, 0.625, 12.50, "flagship_mid"),
@@ -101,8 +109,12 @@ MODEL_PRICE_PATTERNS: tuple[tuple[re.Pattern[str], float, float, float, str], ..
 )
 
 
-def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+def _fp8_bytes(data: bytes) -> bytes:
+    return hashlib.sha256(data).digest()[:8]
+
+
+def _chain_fp8(rolling: bytes, ch: bytes) -> bytes:
+    return hashlib.sha256(rolling + ch).digest()[:8]
 
 
 def _hmac_id(salt: bytes, prefix: str, value: str) -> str:
@@ -169,16 +181,16 @@ def _fold_blobs(text: str) -> tuple[str, int]:
     return out, folded
 
 
-def _cdc_chunk_pairs(text: str) -> list[tuple[str, int]]:
-    """FastCDC-style Gear rolling-hash Content-Defined Chunking returning (sha256, byte_len)."""
+def _cdc_chunk_pairs(text: str) -> list[tuple[bytes, int]]:
+    """FastCDC-style Gear rolling-hash Content-Defined Chunking returning (fp8, byte_len)."""
     data = text.encode("utf-8", errors="replace")
     n = len(data)
     if n == 0:
         return []
     if n <= CDC_MIN_BYTES:
-        return [(_sha256_bytes(data), n)]
+        return [(_fp8_bytes(data), n)]
 
-    chunks: list[tuple[str, int]] = []
+    chunks: list[tuple[bytes, int]] = []
     start = 0
     fp = 0
     for i, b in enumerate(data):
@@ -186,11 +198,11 @@ def _cdc_chunk_pairs(text: str) -> list[tuple[str, int]]:
         clen = i - start + 1
         mask = CDC_MASK_NORMAL if clen < CDC_MID_BYTES else CDC_MASK_WIDE
         if clen >= CDC_MAX_BYTES or (clen >= CDC_MIN_BYTES and (fp & mask) == 0):
-            chunks.append((_sha256_bytes(data[start : i + 1]), clen))
+            chunks.append((_fp8_bytes(data[start : i + 1]), clen))
             start = i + 1
             fp = 0
     if start < n:
-        chunks.append((_sha256_bytes(data[start:n]), n - start))
+        chunks.append((_fp8_bytes(data[start:n]), n - start))
     return chunks
 
 
@@ -271,7 +283,7 @@ def _sys_cluster_sig(sanitized_model: str, sys_text: str, tools_text: str) -> st
     """Cluster unnamed workflows by sanitized model + stable interior CDC anchor."""
     combined = sys_text + "\n" + tools_text
     folded, _ = _fold_blobs(combined[:65_536])
-    chunks = [h for h, _ in _cdc_chunk_pairs(folded)]
+    chunks = [h.hex() for h, _ in _cdc_chunk_pairs(folded)]
     if len(chunks) >= 2:
         anchor = min(chunks[1:])[:12]
     elif chunks:
@@ -316,7 +328,6 @@ def _detect_and_parse(rec: dict[str, Any], salt: bytes) -> dict[str, Any] | None
                     return _int(d_obj[key])
             return 0
 
-        uncached_in = _pick_int((usage, "inputTokens"), (usage, "input_tokens"), (in_wrap, "inputTokenCount"))
         out_tok = _pick_int((usage, "outputTokens"), (usage, "output_tokens"), (out_wrap, "outputTokenCount"))
         cache_read = _pick_int((usage, "cacheReadInputTokens"), (usage, "cache_read_input_tokens"))
         cache_write = _pick_int(
@@ -324,7 +335,14 @@ def _detect_and_parse(rec: dict[str, Any], salt: bytes) -> dict[str, Any] | None
             (usage, "cacheCreationInputTokens"),
             (usage, "cache_creation_input_tokens"),
         )
-        total_in = uncached_in + cache_read + cache_write
+        has_usage_in = any(k in usage and usage[k] is not None for k in ("inputTokens", "input_tokens"))
+        if has_usage_in:
+            uncached_in = _pick_int((usage, "inputTokens"), (usage, "input_tokens"))
+            total_in = uncached_in + cache_read + cache_write
+        else:
+            raw_in = _pick_int((in_wrap, "inputTokenCount"))
+            total_in = max(raw_in, cache_read + cache_write)
+            uncached_in = max(0, total_in - cache_read - cache_write)
 
         sys_txt = _canonical(in_body.get("system"))
         tools_txt = _canonical(in_body.get("toolConfig") or in_body.get("tools"))
@@ -532,10 +550,25 @@ class Reservoir:
         return s[min(len(s) - 1, max(0, int(round((len(s) - 1) * q))))]
 
 
-class WorkflowStats:
-    """Bounded per-workflow streaming aggregator."""
+class GlobalHashBudget:
+    """Process-wide O(1)-RAM hash entry budget shared across all workflows."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        max_prefixes: int = MAX_GLOBAL_PREFIXES,
+        max_chunks: int = MAX_GLOBAL_CHUNKS,
+    ) -> None:
+        self.max_prefixes = max_prefixes
+        self.max_chunks = max_chunks
+        self.prefixes_used = 0
+        self.chunks_used = 0
+
+
+class WorkflowStats:
+    """Globally bounded per-workflow streaming aggregator."""
+
+    def __init__(self, budget: GlobalHashBudget | None = None) -> None:
+        self.budget = budget if budget is not None else GlobalHashBudget()
         self.requests = 0
         self.warm_requests = 0
         self.models: set[str] = set()
@@ -545,13 +578,14 @@ class WorkflowStats:
         self.sum_cached = 0
         self.sum_out = 0
         self.sum_thoughts = 0
-        self.seen_prefixes: dict[str, float | None] = {}
-        self.seen_chunks: set[str] = set()
+        self.seen_prefixes: dict[bytes, float | None] = {}
+        self.seen_chunks: dict[bytes, float | None] = {}
         self.warm_chars = 0
         self.warm_exact_prefix_chars = 0
         self.warm_ttl_eligible_chars = 0
         self.warm_ttl_5m_chars = 0
         self.warm_static_chunk_chars = 0
+        self.warm_static_ttl_5m_chars = 0
         self.div_hist: Counter[str] = Counter()
         self.valid_requests = 0
         self.tiny_out_valid = 0
@@ -609,9 +643,14 @@ class WorkflowStats:
             self.unpriced_requests += 1
             self.unpriced_tokens += total_in + out_tok
 
-        # Fold base64 blobs FIRST, then enforce post-fold inspection budget (max +1 truncation per req)
-        sections = [item["sys_text"], item["tools_text"], *item["messages"]]
-        req_chunk_list: list[tuple[str, int]] = []
+        # Claude / Bedrock KV-cache hashes tools BEFORE system BEFORE messages
+        is_claude_cache_order = ("claude" in item["model"]) or (item["fmt"] == "bedrock")
+        sections = (
+            [item["tools_text"], item["sys_text"], *item["messages"]]
+            if is_claude_cache_order
+            else [item["sys_text"], item["tools_text"], *item["messages"]]
+        )
+        req_chunk_list: list[tuple[bytes, int]] = []
         budget = MAX_INSPECT_CHARS
         was_truncated = False
         for sec in sections:
@@ -632,20 +671,30 @@ class WorkflowStats:
 
         ts = item["ts"]
 
-        def _update_prefix_ts(p_hash: str) -> None:
+        def _update_prefix_ts(p_hash: bytes) -> None:
             if p_hash in self.seen_prefixes:
                 if ts is not None:
-                    prev = self.seen_prefixes[p_hash]
-                    self.seen_prefixes[p_hash] = ts if prev is None else max(prev, ts)
-            elif len(self.seen_prefixes) < MAX_SEEN_PREFIXES:
+                    self.seen_prefixes[p_hash] = ts
+            elif self.budget.prefixes_used < self.budget.max_prefixes:
                 self.seen_prefixes[p_hash] = ts
+                self.budget.prefixes_used += 1
+            else:
+                self.hash_caps_hit = True
+
+        def _update_chunk_ts(c_hash: bytes) -> None:
+            if c_hash in self.seen_chunks:
+                if ts is not None:
+                    self.seen_chunks[c_hash] = ts
+            elif self.budget.chunks_used < self.budget.max_chunks:
+                self.seen_chunks[c_hash] = ts
+                self.budget.chunks_used += 1
             else:
                 self.hash_caps_hit = True
 
         is_warm = self.requests >= 2
         if is_warm and req_chunk_list:
             self.warm_requests += 1
-            rolling = "ROOT"
+            rolling = b"ROOT\x00\x00\x00\x00"
             prefix_broken = False
             matched_chunks = 0
             for idx, (ch_hash, clen) in enumerate(req_chunk_list):
@@ -654,11 +703,14 @@ class WorkflowStats:
                     self.warm_ttl_eligible_chars += clen
                 if ch_hash in self.seen_chunks:
                     self.warm_static_chunk_chars += clen
-                rolling = hashlib.sha256(f"{rolling}:{ch_hash}".encode("ascii")).hexdigest()
+                    prev_ch_ts = self.seen_chunks[ch_hash]
+                    if ts is not None and prev_ch_ts is not None and abs(ts - prev_ch_ts) <= KV_CACHE_TTL_SEC:
+                        self.warm_static_ttl_5m_chars += clen
+                rolling = _chain_fp8(rolling, ch_hash)
                 if not prefix_broken and rolling in self.seen_prefixes:
                     self.warm_exact_prefix_chars += clen
                     prev_ts = self.seen_prefixes[rolling]
-                    if ts is not None and prev_ts is not None and 0.0 <= (ts - prev_ts) <= KV_CACHE_TTL_SEC:
+                    if ts is not None and prev_ts is not None and abs(ts - prev_ts) <= KV_CACHE_TTL_SEC:
                         self.warm_ttl_5m_chars += clen
                     _update_prefix_ts(rolling)
                     matched_chunks += 1
@@ -675,28 +727,38 @@ class WorkflowStats:
             if not prefix_broken and matched_chunks == len(req_chunk_list):
                 self.div_hist["full_match"] += 1
         else:
-            rolling = "ROOT"
+            rolling = b"ROOT\x00\x00\x00\x00"
             for ch_hash, _ in req_chunk_list:
-                rolling = hashlib.sha256(f"{rolling}:{ch_hash}".encode("ascii")).hexdigest()
+                rolling = _chain_fp8(rolling, ch_hash)
                 _update_prefix_ts(rolling)
 
         for ch_hash, _ in req_chunk_list:
-            if len(self.seen_chunks) < MAX_SEEN_CHUNKS:
-                self.seen_chunks.add(ch_hash)
-            else:
-                self.hash_caps_hit = True
+            _update_chunk_ts(ch_hash)
 
 
 def _expand_inputs(paths: list[Path]) -> list[Path]:
     exts = (".jsonl", ".jsonl.gz", ".ndjson", ".ndjson.gz", ".json", ".json.gz")
     out: list[Path] = []
     for p in paths:
-        if p.is_dir():
-            for child in sorted(p.rglob("*")):
-                if child.is_file() and any(child.name.endswith(ext) for ext in exts):
-                    out.append(child)
-        elif p.is_file():
+        if str(p) == "-":
             out.append(p)
+            continue
+        if not p.exists():
+            raise FileNotFoundError(f"Input path does not exist: {p}")
+        if p.is_dir():
+            matched = [
+                child for child in sorted(p.rglob("*"))
+                if child.is_file() and any(child.name.endswith(ext) for ext in exts)
+            ]
+            if not matched:
+                raise FileNotFoundError(f"No matching {exts} files found under directory: {p}")
+            out.extend(matched)
+        else:
+            st_mode = p.stat().st_mode
+            if stat.S_ISREG(st_mode) or stat.S_ISFIFO(st_mode):
+                out.append(p)
+            else:
+                raise ValueError(f"Unsupported input file type: {p}")
     return out
 
 
@@ -744,7 +806,9 @@ def _stream_json_array(fh: Any, initial_buf: str) -> Iterator[tuple[dict[str, An
                 if len(buf) - idx >= MAX_RECORD_CHARS:
                     yield None, True
                     return
-                chunk = fh.read(STREAM_CHUNK_CHARS)
+                pending = len(buf) - idx
+                read_n = min(max(1, MAX_RECORD_CHARS - pending), max(STREAM_CHUNK_CHARS, pending))
+                chunk = fh.read(read_n)
                 if not chunk:
                     eof = True
                 else:
@@ -798,27 +862,34 @@ def _iter_jsonl_chunks(fh: Any, initial_buf: str) -> Iterator[tuple[dict[str, An
         buf += chunk
 
 
+def _sniff_and_stream(fh: Any) -> Iterator[tuple[dict[str, Any] | None, bool]]:
+    sniff = ""
+    while True:
+        chunk = fh.read(STREAM_CHUNK_CHARS)
+        if not chunk:
+            break
+        sniff += chunk
+        stripped = sniff.lstrip()
+        if stripped:
+            if stripped.startswith("["):
+                yield from _stream_json_array(fh, sniff)
+            else:
+                yield from _iter_jsonl_chunks(fh, sniff)
+            break
+        if len(sniff) > MAX_RECORD_CHARS:
+            yield None, True
+            break
+
+
 def iter_records(paths: list[Path]) -> Iterator[tuple[dict[str, Any] | None, bool]]:
-    """True O(1)-RAM chunk-sniffed streaming reader (handles minified single-line JSON arrays & JSONL)."""
+    """True O(1)-RAM chunk-sniffed streaming reader (handles files, directories, FIFOs, and stdin '-')."""
     for p in _expand_inputs(paths):
+        if str(p) == "-":
+            yield from _sniff_and_stream(sys.stdin)
+            continue
         opener = gzip.open if p.suffix == ".gz" else open
         with opener(p, "rt", encoding="utf-8", errors="replace") as fh:
-            sniff = ""
-            while True:
-                chunk = fh.read(STREAM_CHUNK_CHARS)
-                if not chunk:
-                    break
-                sniff += chunk
-                stripped = sniff.lstrip()
-                if stripped:
-                    if stripped.startswith("["):
-                        yield from _stream_json_array(fh, sniff)
-                    else:
-                        yield from _iter_jsonl_chunks(fh, sniff)
-                    break
-                if len(sniff) > MAX_RECORD_CHARS:
-                    yield None, True
-                    break
+            yield from _sniff_and_stream(fh)
 
 
 def analyze_stream(
@@ -827,8 +898,12 @@ def analyze_stream(
     sample_days_override: float | None = None,
     unsafe_plaintext_workflows: bool = False,
     max_workflows: int = MAX_WORKFLOWS,
+    max_global_prefixes: int = MAX_GLOBAL_PREFIXES,
+    max_global_chunks: int = MAX_GLOBAL_CHUNKS,
+    legend_out: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     salt = secrets.token_bytes(16)
+    hash_budget = GlobalHashBudget(max_prefixes=max_global_prefixes, max_chunks=max_global_chunks)
     fmt_counts: Counter[str] = Counter()
     stats_by_wf: dict[str, WorkflowStats] = {}
     overflow_wf_key = "__other_high_cardinality__"
@@ -839,6 +914,9 @@ def analyze_stream(
     non_gen_skipped = 0
     min_ts: float | None = None
     max_ts: float | None = None
+    prev_stream_ts: float | None = None
+    ts_asc_pairs = 0
+    ts_desc_pairs = 0
 
     for rec, is_malformed in record_iter:
         if is_malformed or rec is None:
@@ -850,9 +928,16 @@ def analyze_stream(
             continue
         parsed_count += 1
         fmt_counts[item["fmt"]] += 1
-        if item["ts"] is not None:
-            min_ts = item["ts"] if min_ts is None else min(min_ts, item["ts"])
-            max_ts = item["ts"] if max_ts is None else max(max_ts, item["ts"])
+        ts_val = item["ts"]
+        if ts_val is not None:
+            min_ts = ts_val if min_ts is None else min(min_ts, ts_val)
+            max_ts = ts_val if max_ts is None else max(max_ts, ts_val)
+            if prev_stream_ts is not None:
+                if ts_val > prev_stream_ts:
+                    ts_asc_pairs += 1
+                elif ts_val < prev_stream_ts:
+                    ts_desc_pairs += 1
+            prev_stream_ts = ts_val
 
         wf_raw = item["wf_raw"]
         st = stats_by_wf.get(wf_raw)
@@ -861,12 +946,27 @@ def analyze_stream(
                 overflow_merged += 1
                 st = stats_by_wf.get(overflow_wf_key)
                 if st is None:
-                    st = WorkflowStats()
+                    st = WorkflowStats(hash_budget)
                     stats_by_wf[overflow_wf_key] = st
             else:
-                st = WorkflowStats()
+                st = WorkflowStats(hash_budget)
                 stats_by_wf[wf_raw] = st
         st.ingest(item)
+
+    total_ts_pairs = ts_asc_pairs + ts_desc_pairs
+    if total_ts_pairs == 0:
+        ts_ordering = "none"
+        out_of_order_pct = 0.0
+    elif ts_desc_pairs == 0:
+        ts_ordering = "ascending"
+        out_of_order_pct = 0.0
+    elif ts_asc_pairs == 0:
+        ts_ordering = "descending"
+        out_of_order_pct = 0.0
+    else:
+        ts_ordering = "mixed_out_of_order"
+        minority = min(ts_asc_pairs, ts_desc_pairs)
+        out_of_order_pct = round(minority / total_ts_pairs * 100.0, 1)
 
     observed_days: float | None = None
     if min_ts is not None and max_ts is not None and max_ts > min_ts:
@@ -875,14 +975,23 @@ def analyze_stream(
     if sample_days_override is not None:
         window_days: float | None = max(0.01, sample_days_override)
         window_source = "cli_override"
-    elif observed_days is not None and observed_days >= (1.0 / 24.0):
+        extrap_conf = "cli_override"
+        scale_to_month: float | None = 30.0 / window_days
+    elif observed_days is not None and observed_days >= 1.0:
         window_days = observed_days
         window_source = "timestamps"
-    else:
+        extrap_conf = "high_ge_7d" if observed_days >= 7.0 else "medium_1d_to_7d"
+        scale_to_month = 30.0 / window_days
+    elif observed_days is not None:
         window_days = observed_days
-        window_source = "insufficient_span_lt_1h" if observed_days is not None else "no_timestamps"
-
-    scale_to_month = (30.0 / window_days) if (window_days is not None and (sample_days_override is not None or window_days >= 1.0 / 24.0)) else None
+        window_source = "suppressed_lt_24h"
+        extrap_conf = "suppressed_lt_24h"
+        scale_to_month = None
+    else:
+        window_days = None
+        window_source = "no_timestamps"
+        extrap_conf = "none"
+        scale_to_month = None
 
     # Sort output by spend/requests descending (never plaintext lexical order!)
     ranked_items: list[tuple[str, WorkflowStats]] = []
@@ -893,6 +1002,8 @@ def analyze_stream(
             wf_key = wf_raw
         else:
             wf_key = _hmac_id(salt, "wf", wf_raw)
+            if legend_out is not None:
+                legend_out[wf_key] = wf_raw
         ranked_items.append((wf_key, st))
     ranked_items.sort(key=lambda kv: (-kv[1].sample_spend_usd, -kv[1].requests, kv[0]))
 
@@ -911,7 +1022,17 @@ def analyze_stream(
             else None
         )
         warm_static_pct = (st.warm_static_chunk_chars / st.warm_chars * 100.0) if st.warm_chars > 0 else 0.0
+        warm_static_ttl_5m_pct = (
+            round(st.warm_static_ttl_5m_chars / st.warm_ttl_eligible_chars * 100.0, 1)
+            if st.warm_ttl_eligible_chars > 0
+            else None
+        )
         broken_gap_pct = max(0.0, warm_static_pct - warm_exact_pct)
+        broken_ttl_5m_gap_pct = (
+            round(max(0.0, warm_static_ttl_5m_pct - warm_ttl_5m_pct), 1)
+            if (warm_static_ttl_5m_pct is not None and warm_ttl_5m_pct is not None)
+            else None
+        )
         est_mo = round(st.sample_spend_usd * scale_to_month, 2) if scale_to_month is not None else None
 
         total_sample_spend += st.sample_spend_usd
@@ -931,7 +1052,9 @@ def analyze_stream(
             "warm_exact_prefix_reuse_pct": round(warm_exact_pct, 1),
             "warm_exact_prefix_ttl_5m_pct": warm_ttl_5m_pct,
             "warm_cdc_static_chunk_reuse_pct": round(warm_static_pct, 1),
+            "warm_cdc_static_chunk_ttl_5m_pct": warm_static_ttl_5m_pct,
             "warm_broken_prefix_gap_pct": round(broken_gap_pct, 1),
+            "warm_broken_prefix_ttl_5m_gap_pct": broken_ttl_5m_gap_pct,
             "prefix_divergence_hist": dict(sorted(st.div_hist.items())),
             "thoughts_tokens_share_pct": round((st.sum_thoughts / st.sum_out * 100.0) if st.sum_out > 0 else 0.0, 1),
             "tiny_output_valid_share_pct": round((st.tiny_out_valid / st.valid_requests * 100.0) if st.valid_requests > 0 else 0.0, 1),
@@ -948,19 +1071,43 @@ def analyze_stream(
         }
 
     return {
-        "schema": "inference_waste_probe.v3",
+        "schema": "inference_waste_probe.v3.1",
+        "version": PROBE_VERSION,
         "privacy_guarantee": (
             "UNSAFE_PLAINTEXT_WORKFLOWS_LOCAL_DEBUG_ONLY"
             if unsafe_plaintext_workflows
-            else "ephemeral_hmac_workflows_whitelist_models_zero_plaintext"
+            else "zero_raw_prompts_ephemeral_hmac_workflows_aggregate_telemetry_only"
         ),
+        "disclosure_manifest": {
+            "redacted": [
+                "raw_prompts_and_completions",
+                "base64_blobs_and_images",
+                "aws_gcp_account_and_project_ids",
+                "custom_model_and_finetune_org_names",
+                "plaintext_workflow_names_unless_unsafe_flag_set",
+            ],
+            "included_aggregates": [
+                "whitelisted_foundation_model_names",
+                "per_workflow_request_and_error_counts",
+                "token_quantiles_cache_percentages_and_estimated_usd",
+            ],
+        },
         "workflow_naming": "unsafe_plaintext" if unsafe_plaintext_workflows else "ephemeral_hmac_sha256",
         "records_parsed": parsed_count,
         "malformed_lines_skipped": malformed_skipped,
         "non_generation_skipped": non_gen_skipped,
         "workflow_overflow_merged": overflow_merged,
+        "global_hash_caps": {
+            "prefixes_used": hash_budget.prefixes_used,
+            "prefixes_max": hash_budget.max_prefixes,
+            "chunks_used": hash_budget.chunks_used,
+            "chunks_max": hash_budget.max_chunks,
+        },
         "formats_detected": dict(sorted(fmt_counts.items())),
+        "timestamp_ordering": ts_ordering,
+        "out_of_order_ratio_pct": out_of_order_pct,
         "window_source": window_source,
+        "monthly_extrapolation_confidence": extrap_conf,
         "observed_window_days": round(observed_days, 3) if observed_days is not None else None,
         "sample_window_days": round(window_days, 3) if window_days is not None else None,
         "total_unpriced_tokens_pct": round((grand_unpriced_tokens / grand_tokens * 100.0) if grand_tokens > 0 else 0.0, 1),
@@ -1193,16 +1340,79 @@ def run_self_test() -> int:
         rep_cap = analyze_stream(iter_records([gz_path]), max_workflows=3)
         assert rep_cap["workflow_overflow_merged"] > 0 and "wf_other_high_cardinality" in rep_cap["workflows"]
 
+        # 9. Reverse-chronological (gcloud) TTL + Claude tools->sys cache order + Bedrock fallback (no double-count) + TTL-5m gap + local legend
+        v31_recs: list[dict[str, Any]] = []
+        for i in [2, 1, 0]:
+            v31_recs.append({
+                "timestamp": base_ts + i * 60,
+                "model": "gpt-4o",
+                "metadata": {"workflow": "wf_desc_ttl"},
+                "messages": [{"role": "system", "content": static_block[:800]}, {"role": "user", "content": "same"}],
+                "usage": {"prompt_tokens": 1000, "completion_tokens": 50},
+            })
+        big_tools = [{"name": f"tool_{k}", "description": f"Deterministic enterprise tool schema #{k}: " + ("T" * 180)} for k in range(8)]
+        for i in range(2):
+            v31_recs.append({
+                "timestamp": base_ts + 2000 - i * 30,
+                "model": "claude-3-5-sonnet-20241022",
+                "metadata": {"workflow": "wf_claude_tools_first"},
+                "tools": big_tools,
+                "messages": [
+                    {"role": "system", "content": f"now={base_ts + i}"},
+                    {"role": "user", "content": f"q{i}"},
+                ],
+                "usage": {"input_tokens": 2000, "output_tokens": 50},
+            })
+        v31_recs.append({
+            "timestamp": base_ts + 100,
+            "operation": "ConverseStream",
+            "workflow": "wf_bedrock_fallback_no_dbl",
+            "modelId": "arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+            "input": {"inputTokenCount": 2400, "inputBodyJson": {"system": [{"text": "sys"}], "messages": [{"role": "user", "content": [{"text": "u"}]}]}},
+            "output": {"outputTokenCount": 100, "outputBodyJson": {"usage": {"cacheCreationInputTokens": 400}}},
+        })
+        for i, idx in enumerate([1, 10, 100, 1000]):
+            v31_recs.append({
+                "timestamp": base_ts + 500 - i * 30,
+                "model": "claude-3-5-sonnet-20241022",
+                "metadata": {"workflow": "wf_varlen_5m_ttl"},
+                "messages": [{"role": "system", "content": f"req={idx} | " + static_block}, {"role": "user", "content": "x"}],
+                "usage": {"input_tokens": 5000, "output_tokens": 50},
+            })
+        v31_recs.sort(key=lambda r: -r["timestamp"])
+        legend: dict[str, str] = {}
+        rep_v31_priv = analyze_stream(((r, False) for r in v31_recs), legend_out=legend)
+        assert "wf_desc_ttl" not in json.dumps(rep_v31_priv)
+        assert set(legend.values()) >= {"wf_desc_ttl", "wf_claude_tools_first", "wf_bedrock_fallback_no_dbl", "wf_varlen_5m_ttl"}
+        assert rep_v31_priv["timestamp_ordering"] == "descending", rep_v31_priv["timestamp_ordering"]
+        assert rep_v31_priv["monthly_extrapolation_confidence"] == "suppressed_lt_24h"
+        assert rep_v31_priv["est_total_monthly_spend_usd"] is None
+
+        rep_v31 = analyze_stream(((r, False) for r in v31_recs), unsafe_plaintext_workflows=True)
+        assert rep_v31["workflows"]["wf_desc_ttl"]["warm_exact_prefix_ttl_5m_pct"] == 100.0
+        assert rep_v31["workflows"]["wf_claude_tools_first"]["warm_exact_prefix_reuse_pct"] > 50.0
+        assert rep_v31["workflows"]["wf_bedrock_fallback_no_dbl"]["input_tokens_p50_p90_max"] == [2400, 2400, 2400]
+        assert vp["warm_cdc_static_chunk_ttl_5m_pct"] == 0.0
+        v5m = rep_v31["workflows"]["wf_varlen_5m_ttl"]
+        assert v5m["warm_cdc_static_chunk_ttl_5m_pct"] > 75.0 and v5m["warm_broken_prefix_ttl_5m_gap_pct"] > 60.0
+
+        rep_gcap = analyze_stream(((r, False) for r in v31_recs), max_global_prefixes=3, max_global_chunks=3)
+        assert any(w["hash_caps_hit"] for w in rep_gcap["workflows"].values())
+
         print("SELF-TEST PASS:", json.dumps({
+            "version": PROBE_VERSION,
             "records_parsed": rep_priv["records_parsed"],
             "non_gen_skipped": rep_priv["non_generation_skipped"],
             "varlen_cdc_pct": vp["warm_cdc_static_chunk_reuse_pct"],
+            "varlen_5m_ttl_gap_pct": v5m["warm_broken_prefix_ttl_5m_gap_pct"],
             "ttl_5m_hit_pct": t5["warm_exact_prefix_ttl_5m_pct"],
             "ttl_20m_hit_pct": t20["warm_exact_prefix_ttl_5m_pct"],
+            "desc_ttl_5m_pct": rep_v31["workflows"]["wf_desc_ttl"]["warm_exact_prefix_ttl_5m_pct"],
+            "claude_tools_first_pct": round(rep_v31["workflows"]["wf_claude_tools_first"]["warm_exact_prefix_reuse_pct"], 1),
             "multimodal_folded": mf["blob_folded_count"],
             "unpriced_tokens_pct": rep_priv["total_unpriced_tokens_pct"],
             "overflow_merged": rep_cap["workflow_overflow_merged"],
-            "privacy_leaks": 0,
+            "sentinel_privacy_leaks": 0,
         }))
         return 0
     finally:
@@ -1211,9 +1421,10 @@ def run_self_test() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Zero-plaintext O(1)-RAM streaming CDC inference telemetry probe.")
-    ap.add_argument("inputs", nargs="*", type=Path, help="Local log files (.jsonl/.gz/.json) or directories")
+    ap.add_argument("inputs", nargs="*", type=Path, help="Local log files (.jsonl/.gz/.json), directories, FIFOs, or '-' for stdin")
     ap.add_argument("--sample-days", type=float, default=None, help="Explicit window days (optional; auto-detected from timestamps)")
     ap.add_argument("--unsafe-plaintext-workflows", action="store_true", help="Do NOT HMAC-hash workflow names (local debug only)")
+    ap.add_argument("--local-legend-out", type=Path, default=None, help="Keep locally inside VPC: write wf_<hmac> -> raw workflow mapping JSON (0600)")
     ap.add_argument("--out", type=Path, default=None, help="Output JSON path (default: stdout)")
     ap.add_argument("--self-test", action="store_true", help="Run built-in streaming/CDC/TTL/privacy self-test suite")
     args = ap.parse_args()
@@ -1221,18 +1432,31 @@ def main() -> int:
     if args.self_test:
         return run_self_test()
     if not args.inputs:
-        ap.error("Provide at least one log path/directory or --self-test")
+        ap.error("Provide at least one log path/directory, '-', or --self-test")
 
-    report = analyze_stream(
-        iter_records(args.inputs),
-        sample_days_override=args.sample_days,
-        unsafe_plaintext_workflows=args.unsafe_plaintext_workflows,
-    )
+    legend: dict[str, str] | None = {} if args.local_legend_out else None
+    try:
+        report = analyze_stream(
+            iter_records(args.inputs),
+            sample_days_override=args.sample_days,
+            unsafe_plaintext_workflows=args.unsafe_plaintext_workflows,
+            legend_out=legend,
+        )
+    except (FileNotFoundError, ValueError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     if args.out:
         args.out.write_text(rendered + "\n", encoding="utf-8")
     else:
         print(rendered)
+    if args.local_legend_out and legend is not None:
+        args.local_legend_out.write_text(json.dumps(legend, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        try:
+            os.chmod(args.local_legend_out, 0o600)
+        except OSError:
+            pass
     return 0
 
 
