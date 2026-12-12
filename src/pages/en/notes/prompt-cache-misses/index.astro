@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { route } from '../../../../utils/route';
+---
+
+<BaseLayout
+  lang="en"
+  title="The Multi-Model Cache Paradox: 42.4% of Uncached Tokens Came from Model Switching — AskClaw Notes"
+  description="In a 24h slice (794.6M input tokens, 104.79M uncached) of our 3.05B-token 8-day agent corpus, cross-model switching accounted for 42.4% of uncached tokens (~3× genuinely new input), and the top three non-new-input buckets accounted for 84.7%."
+  canonicalPath="/en/notes/prompt-cache-misses/"
+  ogImagePath="/assets/prompt-cache-misses-2026-12-12.png"
+  ogType="article"
+  keywords="prompt caching, KV cache misses, multi-model routing, LLM inference cost, agent telemetry, Bedrock, Vertex AI, OpenAI"
+  schemaType="TechArticle"
+  schemaName="The Multi-Model Cache Paradox: 42.4% of Uncached Tokens Came from Model Switching"
+  schemaInLanguage="en"
+>
+  <div class="wrap">
+    <article class="note-article">
+      <header class="note-head">
+        <p class="eyebrow"><a href={route('/en/notes/')}>AskClaw / NOTES</a></p>
+        <h1>The Multi-Model Cache Paradox: 42.4% of Uncached Tokens Came from Model Switching</h1>
+        <p class="note-meta">AskClaw Engineering Notes · 2026-12-12 · 8-day corpus: 386 sessions / 3.05B input tokens · 24h slice: 794.6M</p>
+        <p class="tldr">
+          <b>Summary.</b> Across an 8-day corpus of <b>3.05B input tokens</b> (386 Antigravity CLI sessions, 15,561 calls), prompt cache hit rate dropped from <b>96.6%</b> on a mostly single-model baseline day (<code>12/05</code>) to <b>86.8% (&minus;9.8 pp)</b> in the trailing 24-hour dual-model orchestration window (<code>794.6M</code> total input, <code>104.79M</code> uncached). Decomposing those <code>104.79M</code> uncached tokens showed that genuinely new input was only <b>14.2%</b> (<code>14.93M</code>), while cross-model switching alone accounted for <b>42.4%</b> (<code>44.42M</code>, or <b>5.6 pp</b> of total 24h input)&mdash;nearly <b>3&times;</b> larger than new input.
+        </p>
+      </header>
+
+      <figure class="hero-fig">
+        <picture>
+          <source srcset={route('/assets/prompt-cache-misses-2026-12-12.webp')} type="image/webp" />
+          <img
+            src={route('/assets/prompt-cache-misses-2026-12-12.png')}
+            width="1600"
+            height="900"
+            alt="Chart of trailing 24h uncached input tokens (104.79M out of 794.6M, inside an 8-day 386-session / 3.05B-token Antigravity CLI corpus): 42.4% cross-model switching across Gemini 4 Neon and Hydrogen (44.42M), 22.7% in-window under-5m prefix mutation or compaction (23.76M), 19.7% idle over-5m TTL expiration (20.62M), 14.2% genuinely new input (14.93M), 0.7% cold session starts (0.77M), and 0.3% residual (0.29M), alongside an 8-day cache hit rate chart falling from 96.6% on 12/05 to 86.8% over the trailing 24h."
+          />
+        </picture>
+        <figcaption>
+          Trace from Antigravity CLI (<code>AGY v1.5.29</code>), cutoff <code>2026-12-12 00:33 UTC</code>. 8-day corpus hit rate: <code>89.67%</code> (computed on unrounded counts, ~<code>2.73B / 3.05B</code> input tokens). Decomposition bars cover the trailing 24h window (<code>794.6M</code> input, <code>104.79M</code> uncached = <code>13.19%</code> uncached share).
+        </figcaption>
+      </figure>
+
+      <h2>1. Where the 104.79M Uncached Tokens Actually Went</h2>
+      <p>
+        Most teams try to cut LLM inference spend in two standard ways: negotiate a slightly better cloud discount, or insert a router that sends &ldquo;easier&rdquo; turns to a cheaper model. In long-context agent loops, both often miss the largest source of uncached input tokens.
+      </p>
+      <p>
+        We instrumented <b>386 interactive engineering sessions</b> (<b>15,561 LLM calls</b>, <b>3.05B total input tokens</b>) over 8 days on Antigravity CLI. On <code>12/05</code>, when sessions ran predominantly single-model, prompt cache hit rate sat at <b>96.6%</b>. In the trailing 24-hour window under high-frequency dual-model orchestration between <b>Gemini 4 Neon</b> and <b>Gemini 4 Hydrogen</b>, hit rate fell <b>9.8 pp</b> to <b>86.8%</b> across <code>794.6M</code> input tokens (<code>104.79M</code> uncached).
+      </p>
+      <p>
+        Because before/after days differ in workload mix as well as routing policy, we attributed every uncached token in the trailing 24-hour window into mutually exclusive buckets using a deterministic precedence rule: <code>cold start</code> &rarr; <code>model switch</code> &rarr; <code>idle &gt;5m TTL</code> &rarr; <code>in-window (&lt;5m) prefix delta / compaction</code> &rarr; <code>incremental new input</code>.
+      </p>
+
+      <div class="table-wrap" role="region" aria-label="24-hour uncached input token breakdown" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Uncached token source (trailing 24h)</th>
+              <th class="num">% of uncached</th>
+              <th class="num">Tokens</th>
+              <th class="num">% of 24h input</th>
+              <th>Observed mechanism</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary">
+              <td><b>Cross-model switching</b></td>
+              <td class="num"><b>42.4%</b></td>
+              <td class="num">44.42M</td>
+              <td class="num">5.59%</td>
+              <td>363 switches across <code>Neon &harr; Hydrogen</code> (187 <code>Neon &rarr; Hydrogen</code> = 27.67M; 176 reverse = 14.55M; 2.20M companion hops)</td>
+            </tr>
+            <tr>
+              <td><b>In-window (&lt;5m) prefix mutation / compaction</b></td>
+              <td class="num">22.7%</td>
+              <td class="num">23.76M</td>
+              <td class="num">2.99%</td>
+              <td>Mid-window compaction rollback, dynamic headers, or tool-list edits breaking the active KV prefix</td>
+            </tr>
+            <tr>
+              <td><b>Idle &gt;5m TTL expiration</b></td>
+              <td class="num">19.7%</td>
+              <td class="num">20.62M</td>
+              <td class="num">2.59%</td>
+              <td>Human pauses or slow tool waits exceeding the 5-minute cache TTL window</td>
+            </tr>
+            <tr class="row-good">
+              <td><b>Genuinely new input</b></td>
+              <td class="num"><b>14.2%</b></td>
+              <td class="num">14.93M</td>
+              <td class="num">1.88%</td>
+              <td>New tool outputs and user messages appended to the session</td>
+            </tr>
+            <tr>
+              <td>Cold session start</td>
+              <td class="num">0.7%</td>
+              <td class="num">0.77M</td>
+              <td class="num">0.10%</td>
+              <td>First turn of a new session</td>
+            </tr>
+            <tr class="row-muted">
+              <td>Residual / rounding</td>
+              <td class="num">0.3%</td>
+              <td class="num">0.29M</td>
+              <td class="num">0.04%</td>
+              <td>Uncategorized edge transitions and rounding delta (<code>104.79M &minus; 104.50M</code>)</td>
+            </tr>
+            <tr class="row-total">
+              <td><b>Total uncached (trailing 24h)</b></td>
+              <td class="num"><b>100.0%</b></td>
+              <td class="num"><b>104.79M</b></td>
+              <td class="num"><b>13.19%</b></td>
+              <td>Denominator: <code>794.6M</code> total input tokens in trailing 24h (<code>86.81%</code> cache hit rate)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Two numbers stand out from this decomposition:
+      </p>
+      <ul>
+        <li>Cross-model switching directly explains <b>5.59 pp</b> of the trailing-24h uncached share (<code>44.42M / 794.6M</code>)&mdash;roughly half of the overall <code>&minus;9.8 pp</code> gap against <code>12/05</code>, with prefix mutation (<code>2.99 pp</code>), idle TTL expiration (<code>2.59 pp</code>), and session mix accounting for the rest.</li>
+        <li>Summing the top three non-new-input buckets yields <b>88.80M tokens</b>, or <b>84.7%</b> of uncached tokens (<code>88.80 / 104.79 = 84.74%</code>; individual rounded percentages sum to <code>84.8%</code>). Only <b>14.2%</b> (<code>14.93M</code>) was genuinely new content.</li>
+      </ul>
+      <p class="scope-note">
+        <b>Workload caveat:</b> Antigravity CLI is an interactive developer loop, so human reading pauses drive a meaningful share of the <code>19.7%</code> idle <code>&gt;5m</code> TTL bucket (unlike continuous server-side queues, where idle expiry is lower and prefix mutation or routing thrash dominates). Token share also differs from miss-event share and net dollar impact depending on per-model list rates.
+      </p>
+
+      <h2>2. Why Multi-Model Routing Often Backfires</h2>
+      <p>
+        On paper, routing &ldquo;routine&rdquo; turns to a cheaper model looks like free margin. Inside a long-context agent loop, prompt-cache economics frequently invert that assumption.
+      </p>
+      <p>
+        Major providers discount warm cached-input reads heavily&mdash;typically <b>90% off</b> on Anthropic / Bedrock (with a <b>1.25&times;</b> 5-minute cache-write surcharge on misses), <b>50% to 90% off</b> on OpenAI depending on model family, and comparable implicit/explicit caching tiers on Vertex AI. Because KV caches are isolated per model endpoint, switching from Model A to Model B forces a full cold prefix recompute whenever the destination model does not already hold a matching warm prefix within its TTL window&mdash;rebilling the entire system prompt, tool schema, and history at full uncached input rates (plus cache-write surcharges where applicable) and degrading time-to-first-token (TTFT).
+      </p>
+      <p>
+        In our 24-hour trace, cross-model switching burned <b>2.98&times; more uncached tokens than all genuinely new input combined</b> (<code>44.42M</code> vs. <code>14.93M</code>). Per-turn routing only pays off when the secondary model runs an isolated sub-context (no shared long history) or holds control for enough consecutive turns to amortize the cold-prefix rebuild.
+      </p>
+
+      <h2>3. The Second Silent Multiplier: 2.5&times; Token Variance at Equal Accuracy</h2>
+      <p>
+        Cache invalidation is only half of the inference cost story. Even with stable prefix caching, frontier models vary sharply in how many total tokens they spend to finish the same engineering task.
+      </p>
+      <p>
+        On our <a href={route('/en/#leaderboard')}>24-case AMBER agent replay suite</a>, lanes tied at the identical <b>19/24</b> pass score still ranged from <b>8.06M to 20.06M total tokens</b> (72 minutes to 2.9 hours wall-clock)&mdash;a <b>2.49&times;</b> token spread for zero accuracy gain. Together with production cache telemetry, these two failure modes (prefix/routing thrash and model-tier overspending on deterministic steps) are the primary structural leaks we look for when auditing multi-step production pipelines.
+      </p>
+
+      <h2>4. Measuring Your Own Cache Bleed Offline (Zero Plaintext Out)</h2>
+      <p>
+        Standard billing dashboards only expose aggregate token totals, and security-conscious teams rightly refuse to ship raw customer prompts to an external observability vendor just to audit spend.
+      </p>
+      <p>
+        We publish a single-file, zero-dependency Python 3.9+ standard-library probe (<a href={route('/probe/inference_waste_probe.py')} target="_blank" rel="noopener"><code>inference_waste_probe.py</code></a>, <code>v3.1.0</code>) that runs locally inside your VPC on exported JSONL logs from OpenAI, Anthropic, LiteLLM, AWS Bedrock, GCP Vertex AI, or Langfuse:
+      </p>
+      <ul>
+        <li><b>Why Content-Defined Chunking (CDC) matters for strict prefix caches:</b> Exact byte-prefix hashes drop to 0% whenever a single timestamp or request ID is inserted at the top of a system prompt. Using <b>Gear rolling-hash CDC</b> alongside <b>5-minute TTL-aware prefix matching</b> distinguishes a shifted static prefix (fixable by moving dynamic fields to the tail) from genuinely unique per-request documents.</li>
+        <li><b>Inspectable privacy guarantees:</b> The script imports only Python stdlib modules (no HTTP client calls), runs in bounded streaming memory with capped hash maps, hashes workflow names with an ephemeral random <b>HMAC-SHA256</b> salt, and strips AWS/GCP account and project IDs. Don&rsquo;t take <code>--self-test</code> on faith&mdash;read the single file directly before running it.</li>
+      </ul>
+
+      <pre><code>{`# 1. Download and inspect the single-file stdlib probe directly
+curl -fsSLO https://askclaw.dev/probe/inference_waste_probe.py
+python3 inference_waste_probe.py --self-test
+
+# 2. Stream exported logs (.jsonl / .jsonl.gz / .json) offline inside your VPC
+python3 inference_waste_probe.py /path/to/logs.jsonl.gz --out telemetry_summary.json`}</code></pre>
+
+      <aside class="note-cta" aria-label="48-hour offline waste heatmap">
+        <h2>Want a 48-hour waste heatmap? (No sales call required)</h2>
+        <p>
+          For Series A/B engineering teams spending <b>$30k+/mo</b> on Bedrock, Vertex AI, or OpenAI: inspect and run the offline probe inside your VPC, review the anonymized <code>telemetry_summary.json</code> yourself, and email it to us. Within 48 hours we return a 1-page waste heatmap estimating recoverable spend inside your existing cloud credits and DPA&mdash;no 15-minute intro call required.
+        </p>
+        <Fragment set:html="<!--email_off-->" />
+        <div class="cta-links">
+          <a class="cta-btn" href={route('/probe/inference_waste_probe.py')} target="_blank" rel="noopener">Inspect probe source (.py)</a>
+          <a class="cta-btn-sec" href="mailto:chase@askclaw.dev?subject=Offline%20telemetry%20heatmap">Email chase@askclaw.dev &rarr;</a>
+          <a class="cta-text-link" href={route('/en/#cost-cut')}>2-week cost-cut sprint terms</a>
+        </div>
+        <Fragment set:html="<!--/email_off-->" />
+        <p class="cta-footnote">
+          Manual 48-hour heatmaps are reserved for teams at $30k+/mo LLM spend; smaller teams are welcome to run the open stdlib probe locally.
+        </p>
+      </aside>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .note-article { max-width: 780px; margin: 0 auto; padding: 44px 0 72px; }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); }
+  .eyebrow a { color: var(--teal-dark); text-decoration: none; }
+  .eyebrow a:hover { text-decoration: underline; }
+  .note-head h1 { font-size: clamp(1.75rem, 3.8vw, 2.25rem); line-height: 1.22; letter-spacing: -0.025em; margin: 12px 0 0; }
+  .note-meta { color: var(--sub); font-size: 14px; margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--teal);
+    border-radius: 10px; padding: 16px 20px; margin: 24px 0 0; font-size: 15.5px; line-height: 1.65;
+  }
+  .hero-fig { margin: 28px 0 12px; }
+  .hero-fig img {
+    display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  }
+  .hero-fig figcaption { color: var(--sub); font-size: 13.5px; line-height: 1.5; margin-top: 8px; }
+  .note-article h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; margin: 38px 0 12px; }
+  .note-article p { margin: 14px 0; line-height: 1.75; font-size: 16px; }
+  .note-article ul { margin: 14px 0 16px 1.35em; line-height: 1.75; font-size: 16px; }
+  .note-article li { margin: 7px 0; }
+  .scope-note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 16px; font-size: 14.5px !important; line-height: 1.6 !important; color: var(--sub);
+  }
+  .scope-note b { color: var(--ink); }
+  .note-article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em; background: rgba(23, 36, 43, 0.06); padding: 1px 5px; border-radius: 4px; color: var(--ink);
+  }
+  .note-article pre {
+    margin: 18px 0 24px; padding: 16px 18px; border-radius: 10px;
+    background: #17242b; color: #eef5f7; overflow-x: auto; line-height: 1.55; font-size: 13.5px;
+  }
+  .note-article pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  .table-wrap { margin: 20px 0 22px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: rgba(11, 124, 136, 0.05); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sub); }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .row-primary td:nth-child(2) { color: #b83d1f; }
+  .row-good td:nth-child(2) { color: var(--teal-dark); }
+  .row-muted td { color: var(--sub); }
+  .row-total td { background: rgba(23, 36, 43, 0.03); border-top: 1.5px solid var(--line); }
+
+  .note-cta {
+    margin-top: 40px; padding: 22px 24px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--teal);
+  }
+  .note-cta h2 { margin: 0 0 10px; font-size: 19px; }
+  .note-cta p { font-size: 15px; margin: 0 0 14px; color: var(--ink); }
+  .cta-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 12px; }
+  .cta-btn {
+    display: inline-block; padding: 9px 15px; border-radius: 8px; font-size: 14px; font-weight: 700;
+    background: var(--teal-dark); color: #fff; text-decoration: none;
+  }
+  .cta-btn:hover { text-decoration: none; background: #096670; }
+  .cta-btn-sec {
+    display: inline-block; padding: 9px 15px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none;
+  }
+  .cta-btn-sec:hover { text-decoration: none; border-color: var(--teal); }
+  .cta-text-link { font-size: 14px; font-weight: 600; color: var(--teal-dark); }
+  .cta-footnote { margin: 0 !important; font-size: 13px !important; color: var(--sub) !important; }
+
+  @media (max-width: 640px) {
+    .note-article { padding: 28px 0 56px; }
+    .note-cta { padding: 18px; }
+    th, td { padding: 9px 10px; font-size: 13.5px; }
+  }
+</style>

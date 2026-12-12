@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { route } from '../../../utils/route';
+
+const notes = [
+  {
+    href: '/en/notes/prompt-cache-misses/',
+    title: 'The Multi-Model Cache Paradox: 42.4% of Uncached Tokens Came from Model Switching',
+    desc: 'Decomposing 104.79M uncached input tokens (out of 794.6M over 24h inside a 3.05B-token 8-day corpus): cross-model switching burned ~3× more uncached tokens than genuinely new input.',
+    date: '2026-12-12',
+    meta: '3.05B 8-day corpus · 794.6M 24h slice',
+  },
+];
+---
+<BaseLayout
+  lang="en"
+  title="Notes — AskClaw"
+  description="AskClaw engineering notes and production telemetry beyond the AMBER benchmark."
+  canonicalPath="/en/notes/"
+  keywords="AskClaw, engineering notes, LLM prompt caching, agent telemetry, AMBER benchmark"
+  schemaName="AskClaw Engineering Notes"
+  schemaInLanguage="en"
+>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">AskClaw / NOTES</p>
+      <h1>Notes</h1>
+      <p class="lede">Systems telemetry and engineering notes beyond the benchmark.</p>
+    </section>
+    <section class="notes-list">
+      {notes.map((n) => (
+        <a class="note-card" href={route(n.href)}>
+          <div class="note-kicker">
+            <span class="note-date">{n.date}</span>
+            <span class="note-sep" aria-hidden="true">·</span>
+            <span class="note-meta-tag">{n.meta}</span>
+          </div>
+          <h2>{n.title}</h2>
+          <p>{n.desc}</p>
+        </a>
+      ))}
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .notes-list { display: grid; gap: 16px; padding-bottom: 64px; max-width: 760px; }
+  .note-card {
+    display: block; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px 24px; color: var(--ink); text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .note-card:hover { text-decoration: none; border-color: var(--teal); }
+  .note-card h2 { font-size: 20px; line-height: 1.35; margin: 8px 0 10px; }
+  .note-card p { color: var(--sub); font-size: 15px; line-height: 1.6; margin: 0; }
+  .note-kicker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .note-sep { opacity: 0.55; }
+</style>

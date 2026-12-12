@@ -55,6 +55,8 @@ const languagePair = entityPath && entitySlugs().includes(entityPath[1])
   ? { zh: '/claim/', en: '/en/claim/' }
   : canonicalPath === '/rank/' || canonicalPath === '/en/rank/'
   ? { zh: '/rank/', en: '/en/rank/' }
+  : canonicalPath === '/notes/' || canonicalPath === '/en/notes/'
+  ? { zh: '/notes/', en: '/en/notes/' }
   : canonicalPath === '/' || canonicalPath === '/en/'
     ? { zh: '/', en: '/en/' }
     : undefined;

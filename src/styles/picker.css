@@ -474,6 +474,9 @@ html { transition: background-color .4s; }
 .cc-stat { margin: 0; font-family: var(--f-display); font-size: clamp(20px, 2.2vw, 24px); line-height: 1.2; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
 .cc-aside-copy { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); font-variant-numeric: tabular-nums; }
 .cc-aside-note { margin: 0; font-size: 12.5px; line-height: 1.48; color: var(--ink-soft); }
+.cc-aside-link { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--rim-low); font-size: 13px; line-height: 1.45; }
+.cc-aside-link a { font-weight: 600; color: var(--sea); text-decoration: none; }
+.cc-aside-link a:hover { text-decoration: underline; }
 #pick-app[lang="en"] .tiny { font-size: 11px; color: var(--ink-soft); border-color: rgba(23, 32, 43, 0.22); }
 #pick-app[lang="en"] small.tt { font-size: 11px; }
 @media (max-width: 860px) {
