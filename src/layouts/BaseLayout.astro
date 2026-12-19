@@ -20,6 +20,8 @@ interface Props {
   schemaName?: string;
   schemaAlternateName?: string[];
   schemaInLanguage?: string | string[];
+  /** Additional schema.org nodes emitted inside the single JSON-LD @graph block. */
+  extraSchema?: Record<string, unknown>[];
   /** Keep this page out of search engines even on the production root (pages awaiting launch). */
   noindex?: boolean;
 }
@@ -37,6 +39,7 @@ const {
   schemaName = title,
   schemaAlternateName = [],
   schemaInLanguage = lang,
+  extraSchema = [],
   noindex = false,
 } = Astro.props;
 
@@ -80,8 +83,7 @@ const faviconIco = route('/favicon.ico');
 const favicon32 = route('/favicon-32.png');
 const appleTouchIcon = route('/apple-touch-icon.png');
 const ogImage = new URL(route(ogImagePath), site).href;
-const structuredData = {
-  '@context': 'https://schema.org',
+const primarySchema = {
   '@type': schemaType,
   name: schemaName,
   ...(schemaAlternateName.length > 0 ? { alternateName: schemaAlternateName } : {}),
@@ -89,6 +91,9 @@ const structuredData = {
   description,
   inLanguage: schemaInLanguage,
 };
+const structuredData = extraSchema.length > 0
+  ? { '@context': 'https://schema.org', '@graph': [primarySchema, ...extraSchema] }
+  : { '@context': 'https://schema.org', ...primarySchema };
 ---
 <!doctype html>
 <html lang={lang}>

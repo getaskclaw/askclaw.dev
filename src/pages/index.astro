@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Picker from '../components/Picker.astro';
 import NewBoard from '../components/NewBoard.astro';
 import rawAxes from '../data/axes.json';
+import provenance from '../data/axes.provenance.json';
 import { route } from '../utils/route';
 import { laneInfo, lanesOfModel, modelPath, modelSlugs, MODEL_TITLE } from '../utils/lane-pages';
 
@@ -73,6 +74,24 @@ const questions = [
   schemaName="AskClaw"
   schemaAlternateName={['琥珀评测', 'AMBER Benchmark', 'AMBER 琥珀评测']}
   schemaInLanguage={['zh-CN', 'en']}
+  extraSchema={[
+    {
+      '@type': 'Dataset',
+      name: 'AMBER 琥珀评测排行榜',
+      description: '封存回放式 AI 基准测试公开总榜：40 个在榜模型道（10 个工作轴）与 5 条 W46 新榜记录，附耗时、token 与哈希索引。',
+      url: 'https://askclaw.dev/',
+      inLanguage: ['zh-CN', 'en'],
+      dateModified: provenance.snapshot_created_at_utc,
+      version: provenance.rule_version,
+      sameAs: ['https://github.com/getaskclaw/amber'],
+      isBasedOn: 'https://github.com/getaskclaw/amber/blob/main/AMBER-Core-Specification.md',
+      creator: { '@type': 'Organization', name: 'AskClaw', url: 'https://askclaw.dev/' },
+      distribution: [
+        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://askclaw.dev/leaderboard.json' },
+        { '@type': 'DataDownload', encodingFormat: 'text/plain', contentUrl: 'https://askclaw.dev/llms.txt' },
+      ],
+    },
+  ]}
   pageClass="picker-page"
 >
   <Picker>

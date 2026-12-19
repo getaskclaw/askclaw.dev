@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Picker from '../../components/Picker.astro';
 import NewBoard from '../../components/NewBoard.astro';
 import rawAxes from '../../data/axes.json';
+import provenance from '../../data/axes.provenance.json';
 import { route } from '../../utils/route';
 import { laneInfo, lanesOfModel, modelPath, modelSlugs, MODEL_TITLE } from '../../utils/lane-pages';
 
@@ -99,6 +100,24 @@ const repos = [
   schemaType="WebSite"
   schemaName="AskClaw — AMBER: sealed-in-amber replay evaluation"
   schemaInLanguage="en"
+  extraSchema={[
+    {
+      '@type': 'Dataset',
+      name: 'AMBER Benchmark Leaderboard',
+      description: 'Sealed-in-amber historical replay evaluation scores across 10 work axes for 40 active model/provider lanes plus 5 W46 new-board entries.',
+      url: 'https://askclaw.dev/en/',
+      inLanguage: 'en',
+      dateModified: provenance.snapshot_created_at_utc,
+      version: provenance.rule_version,
+      sameAs: ['https://github.com/getaskclaw/amber'],
+      isBasedOn: 'https://github.com/getaskclaw/amber/blob/main/AMBER-Core-Specification.md',
+      creator: { '@type': 'Organization', name: 'AskClaw', url: 'https://askclaw.dev/' },
+      distribution: [
+        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://askclaw.dev/leaderboard.json' },
+        { '@type': 'DataDownload', encodingFormat: 'text/plain', contentUrl: 'https://askclaw.dev/llms.txt' },
+      ],
+    },
+  ]}
   pageClass="picker-page"
 >
   <Picker lang="en">
