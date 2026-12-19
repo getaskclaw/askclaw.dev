@@ -100,6 +100,8 @@ const structuredData = {
     {(isPreviewBase || noindex) && <meta name="robots" content="noindex,nofollow" />}
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/json" href={new URL(route('/leaderboard.json'), site).href} title="AMBER Leaderboard JSON" />
+    <link rel="alternate" type="text/plain" href={new URL(route('/llms.txt'), site).href} title="AMBER llms.txt" />
     <link rel="icon" href={faviconIco} sizes="16x16 32x32 48x48" />
     <link rel="icon" href={favicon32} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={appleTouchIcon} />

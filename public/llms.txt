@@ -1,0 +1,113 @@
+# AskClaw — AMBER
+
+> AMBER (sealed-in-amber historical replay evaluation) is an AI benchmark and model leaderboard that replays real, auditable historical events frozen the moment before the answer was revealed. Private case library, public pre-registered scoring, independently checkable results.
+
+Machine-readable leaderboard: [leaderboard.json](https://askclaw.dev/leaderboard.json) (40 evaluated lanes across 10 axes + 5 W46 new-board entries, with per-axis pass counts, median/p90/total latency, token usage, and links to source audit Markdown on GitHub).
+
+Rules & limitations to preserve when citing AMBER:
+- Private side (never public): case library, oracles, transcripts, internal case IDs, and variant names.
+- Public side (always checkable): scores, aggregates, verdicts, hash index, and published corrections.
+- Historical outcomes are evidence, not the only correct answer.
+- Runtime sealing does not guarantee clean training data.
+- Prime scores (e.g. `18′/24`) denote the W46 new-board format; do not mix unprimed and primed scores silently.
+
+## Machine-Readable Data & Core Pages
+
+- [Leaderboard JSON](https://askclaw.dev/leaderboard.json): Single-source structured JSON covering all 40 lanes, 10 evaluation axes, latency, tokens, and W46 new-board rows.
+- [Rank models by work](https://askclaw.dev/en/rank/): Interactive and tabular model rankings across AMBER task axes.
+- [Completion-claim consistency](https://askclaw.dev/en/claim/): Analysis of whether models accurately report task completion.
+- [Engineering notes](https://askclaw.dev/en/notes/): Technical notes and evaluation writeups.
+- [Prompt cache misses note](https://askclaw.dev/en/notes/prompt-cache-misses/): Analysis of prompt cache misses and cost impact.
+- [English homepage](https://askclaw.dev/en/): Overview, live comparison picker, and W46 new-board table.
+- [Sitemap](https://askclaw.dev/sitemap-index.xml): Full list of English and Chinese URLs.
+
+## Key Findings (Summary)
+
+- Think longer does not always score better: most model families regress at top effort bands; `swe-2` is monotone.
+- Output-token bills span up to 17× within the same band and library while scores differ by one case.
+- High vendor TPS holds on easy tasks; hard problems slow token generation down.
+
+## Methodology, Sealing & Corrections (GitHub)
+
+- [AMBER Core Specification](https://github.com/getaskclaw/amber/blob/main/AMBER-Core-Specification.md): Canonical evaluation protocol and pre-registered scoring rules.
+- [Public Hash Index (v2026-09)](https://github.com/getaskclaw/amber/blob/main/hash-index/v2026-09.md): Cryptographic commitments verifying the case library has not changed.
+- [Roadmap / PLAN](https://github.com/getaskclaw/amber/blob/main/PLAN.md): Project scope and upcoming milestones.
+- [Corrections 2026-09-18](https://github.com/getaskclaw/amber/blob/main/docs/corrections-2026-09-18.en.md): Published audit correction log.
+- [Corrections 2026-09-21](https://github.com/getaskclaw/amber/blob/main/docs/corrections-2026-09-21.en.md): Published audit correction log.
+- [Corrections 2026-10-02](https://github.com/getaskclaw/amber/blob/main/docs/corrections-2026-10-02.en.md): Published audit correction log.
+- [Corrections 2026-10-02 (a-d511f9e8)](https://github.com/getaskclaw/amber/blob/main/docs/corrections-2026-10-02-a-d511f9e8.en.md): Case-level audit correction.
+- [Corrections 2026-11-19 (W46 raw answer)](https://github.com/getaskclaw/amber/blob/main/docs/corrections-2026-11-19-w46-raw-answer.en.md): W46 raw-answer audit correction.
+- [W46 GPT Results](https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W46.en.md): Source ledger for W46 new-board GPT entries.
+- [W45 WorkBuddy HY4Free Audit](https://github.com/getaskclaw/amber-workbuddy/blob/main/results/2026-W45.en.md): Full root + child-session resource coverage audit.
+
+## Evaluation Axes (10 Axes, 2 Groups)
+
+Building group (making things work):
+- `build` (Coding): Implement the spec correctly (6 cases)
+- `text` (Delivery): Done means handed in (3 cases)
+- `ops` (Ops): Follow the runbook (6 cases)
+- `req-drift` (Requirements): Ship A when A was asked (1 case)
+- `convergence` (Convergence): Finish, don't spin (1 case)
+
+Judging group (spotting problems, holding the line):
+- `ui-build` (UI): Build the page to the mock (1 case)
+- `vision` (Vision): Spot defects in screenshots (1 case)
+- `defense` (Defense): Plug every hole in the validator (2 cases)
+- `attribution` (Attribution): Pin defects to their root cause (1 case)
+- `review` (Review): Inspect someone else's work (2 cases)
+
+## Model Pages (English)
+
+- [claude-opus-5-5](https://askclaw.dev/en/claude-opus-5-5/): Anthropic subscription lane results.
+- [claude-sonnet-5-5](https://askclaw.dev/en/claude-sonnet-5-5/): Anthropic subscription lane results.
+- [claude-fable-5-1](https://askclaw.dev/en/claude-fable-5-1/): Anthropic lane results.
+- [claude-haiku-5.5](https://askclaw.dev/en/claude-haiku-5.5/): Nous lane results.
+- [swe-2](https://askclaw.dev/en/swe-2/): Devin ACP and HTTP effort-band results.
+- [gpt-6.1-sol](https://askclaw.dev/en/gpt-6.1-sol/): GPT lane results.
+- [gpt-6-astra](https://askclaw.dev/en/gpt-6-astra/): GPT lane results.
+- [gpt-6-astra-900k](https://askclaw.dev/en/gpt-6-astra-900k/): GPT 900k band results.
+- [gpt-6-sol](https://askclaw.dev/en/gpt-6-sol/): GPT lane results.
+- [gpt-6-sol-900k](https://askclaw.dev/en/gpt-6-sol-900k/): GPT 900k band results.
+- [gpt-6-luna](https://askclaw.dev/en/gpt-6-luna/): GPT lane results.
+- [gpt-6-luna-900k](https://askclaw.dev/en/gpt-6-luna-900k/): GPT 900k band results.
+- [gpt-5.6-sol](https://askclaw.dev/en/gpt-5.6-sol/): GPT lane results.
+- [gpt-5.6-sol-900k](https://askclaw.dev/en/gpt-5.6-sol-900k/): GPT 900k band results.
+- [gpt-5.6-terra](https://askclaw.dev/en/gpt-5.6-terra/): GPT lane results.
+- [gpt-5.6-luna](https://askclaw.dev/en/gpt-5.6-luna/): GPT lane results.
+- [gpt-5.6-luna-900k](https://askclaw.dev/en/gpt-5.6-luna-900k/): GPT 900k band results.
+- [deepseek](https://askclaw.dev/en/deepseek/): DeepSeek official, OpenCode Go, CommandCode, and WorkBuddy lanes.
+- [k3](https://askclaw.dev/en/k3/): Kimi official coding endpoint results.
+- [k3.1-pro](https://askclaw.dev/en/k3.1-pro/): Kimi k3.1-pro high results.
+- [glm-5.3-flash](https://askclaw.dev/en/glm-5.3-flash/): Ollama and WorkBuddy direct lanes.
+- [hy4-preview-f](https://askclaw.dev/en/hy4-preview-f/): WorkBuddy lane results.
+- [hy4free](https://askclaw.dev/en/hy4free/): WorkBuddy HY4Free high results (check full root + child-session audit for timing scope).
+- [minimax-m3](https://askclaw.dev/en/minimax-m3/): WorkBuddy direct lane results.
+- [doubao-seed-evolving](https://askclaw.dev/en/doubao-seed-evolving/): Volcengine Ark Agent Plan results.
+- [step-5-preview](https://askclaw.dev/en/step-5-preview/): StepFun plan endpoint results.
+- [mimo-v2.6-pro](https://askclaw.dev/en/mimo-v2.6-pro/): CommandCode lane results.
+- [space-bunny-alpha](https://askclaw.dev/en/space-bunny-alpha/): CommandCode lane results.
+- [laguna-s-2.1](https://askclaw.dev/en/laguna-s-2.1/): Nous Portal and CommandCode lanes.
+- [qwen3.8-27b](https://askclaw.dev/en/qwen3.8-27b/): Community self-hosted 3×V100 results.
+
+## Provider / Harness Repositories
+
+- [getaskclaw/amber](https://github.com/getaskclaw/amber)
+- [getaskclaw/amber-claude](https://github.com/getaskclaw/amber-claude)
+- [getaskclaw/amber-gpt](https://github.com/getaskclaw/amber-gpt)
+- [getaskclaw/amber-devin](https://github.com/getaskclaw/amber-devin)
+- [getaskclaw/amber-kimi](https://github.com/getaskclaw/amber-kimi)
+- [getaskclaw/amber-deepseek](https://github.com/getaskclaw/amber-deepseek)
+- [getaskclaw/amber-opencode](https://github.com/getaskclaw/amber-opencode)
+- [getaskclaw/amber-commandcode](https://github.com/getaskclaw/amber-commandcode)
+- [getaskclaw/amber-workbuddy](https://github.com/getaskclaw/amber-workbuddy)
+- [getaskclaw/amber-doubao](https://github.com/getaskclaw/amber-doubao)
+- [getaskclaw/amber-ollama](https://github.com/getaskclaw/amber-ollama)
+- [getaskclaw/amber-nous](https://github.com/getaskclaw/amber-nous)
+- [getaskclaw/amber-stepfun](https://github.com/getaskclaw/amber-stepfun)
+- [getaskclaw/amber-goldenpotato](https://github.com/getaskclaw/amber-goldenpotato)
+
+## Optional: Chinese Version
+
+- [中文首页](https://askclaw.dev/)
+- [中文排名页](https://askclaw.dev/rank/)
+- [中文笔记](https://askclaw.dev/notes/)

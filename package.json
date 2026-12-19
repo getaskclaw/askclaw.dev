@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "astro build",
+    "build": "node scripts/gen-leaderboard-json.mjs && astro build",
     "preview": "astro preview",
     "acceptance": "node scripts/acceptance.mjs",
     "lane-pages": "python3 scripts/gen-lane-pages.py",
     "lane-pages:check": "python3 scripts/gen-lane-pages.py --check",
     "check-claims": "python3 scripts/check-claims.py",
-    "test:claims": "python3 scripts/test_check_claims.py"
+    "test:claims": "python3 scripts/test_check_claims.py",
+    "leaderboard-json": "node scripts/gen-leaderboard-json.mjs",
+    "leaderboard-json:check": "node scripts/gen-leaderboard-json.mjs --check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",

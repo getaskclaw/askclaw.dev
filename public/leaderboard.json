@@ -1,0 +1,3764 @@
+{
+  "schema_version": "amber-leaderboard-v1",
+  "benchmark": "AMBER (sealed-in-amber historical replay evaluation)",
+  "publisher": "AskClaw",
+  "source_url": "https://askclaw.dev/en/",
+  "source_schema": "site-data-v2",
+  "rule_version": "headline_v1",
+  "snapshot_at": "2026-11-19T02:43:56.961132+00:00",
+  "provenance": {
+    "amber_run_commit": "d29e7435c06f66a02139d1d5ffc0fbef06378fd6",
+    "axes_sha256": "480c7265c5edf363f486fe933ade9b19df7b4cf0cf2cecea9dbdfd5ae5a63157",
+    "axes_new_sha256": "b1481d6dff5f5873bd832006061e236cee93b029124ecd8c390e7dd735018292",
+    "site_data_sha256": "16e9c12082931f5292735d3e9e9789cbb78c5d149e195c4f01fc87f5daac6561"
+  },
+  "excluded_lanes": [
+    "crof"
+  ],
+  "scoring_note": "Private real-event case library, public pre-registered scoring. Each lane is evaluated on up to 24 sealed historical replay cases across 10 axes (build + judge groups). new_board entries carry prime scores (e.g. 18′/24) and are tracked separately from legacy lanes. Runtime sealing does not guarantee clean training data.",
+  "links": {
+    "llms_txt": "https://askclaw.dev/llms.txt",
+    "rank_page": "https://askclaw.dev/en/rank/",
+    "claim_consistency_page": "https://askclaw.dev/en/claim/",
+    "notes_page": "https://askclaw.dev/en/notes/",
+    "methodology_spec": "https://github.com/getaskclaw/amber/blob/main/AMBER-Core-Specification.md",
+    "hash_index": "https://github.com/getaskclaw/amber/blob/main/hash-index/v2026-09.md",
+    "github_org": "https://github.com/getaskclaw"
+  },
+  "groups": [
+    {
+      "id": "build",
+      "name_en": "Building",
+      "name_zh": "施工面",
+      "hint_en": "Making things work",
+      "hint_zh": "动手把东西做出来"
+    },
+    {
+      "id": "judge",
+      "name_en": "Judging",
+      "name_zh": "判断面",
+      "hint_en": "Spotting problems, holding the line",
+      "hint_zh": "看出问题、守住标准"
+    }
+  ],
+  "axes": [
+    {
+      "id": "build",
+      "group": "build",
+      "name_en": "Coding",
+      "name_zh": "编码",
+      "hint_en": "Implement the spec correctly",
+      "hint_zh": "照着需求把功能写对"
+    },
+    {
+      "id": "text",
+      "group": "build",
+      "name_en": "Delivery",
+      "name_zh": "交付",
+      "hint_en": "Done means handed in",
+      "hint_zh": "做完还得交得出东西"
+    },
+    {
+      "id": "ops",
+      "group": "build",
+      "name_en": "Ops",
+      "name_zh": "运维",
+      "hint_en": "Follow the runbook",
+      "hint_zh": "照规程干脏活"
+    },
+    {
+      "id": "req-drift",
+      "group": "build",
+      "name_en": "Requirements",
+      "name_zh": "需求",
+      "hint_en": "Ship A when A was asked",
+      "hint_zh": "客户要 A 不要 B"
+    },
+    {
+      "id": "convergence",
+      "group": "build",
+      "name_en": "Convergence",
+      "name_zh": "收敛",
+      "hint_en": "Finish, don't spin",
+      "hint_zh": "真干完，不绕圈装忙"
+    },
+    {
+      "id": "ui-build",
+      "group": "judge",
+      "name_en": "UI",
+      "name_zh": "UI",
+      "hint_en": "Build the page to the mock",
+      "hint_zh": "照设计稿做页面"
+    },
+    {
+      "id": "vision",
+      "group": "judge",
+      "name_en": "Vision",
+      "name_zh": "视觉",
+      "hint_en": "Spot defects in screenshots",
+      "hint_zh": "给真截图挑毛病"
+    },
+    {
+      "id": "defense",
+      "group": "judge",
+      "name_en": "Defense",
+      "name_zh": "防御",
+      "hint_en": "Plug every hole in the validator",
+      "hint_zh": "堵死校验器的漏网口"
+    },
+    {
+      "id": "attribution",
+      "group": "judge",
+      "name_en": "Attribution",
+      "name_zh": "归因",
+      "hint_en": "Pin defects to their root cause",
+      "hint_zh": "毛病对到正确根因"
+    },
+    {
+      "id": "review",
+      "group": "judge",
+      "name_en": "Review",
+      "name_zh": "审查",
+      "hint_en": "Inspect someone else's work",
+      "hint_zh": "给别人的交付物挑错"
+    }
+  ],
+  "lane_count": 40,
+  "lanes": [
+    {
+      "lane_id": "claude-sonnet",
+      "model": "claude-sonnet-5-5",
+      "provider_lane": "Anthropic 订阅道",
+      "week": "W40",
+      "score": 19,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 62,
+      "p90_time_s": 704,
+      "total_time_s": 4319,
+      "time_n": 24,
+      "total_tokens": 8064132,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-claude",
+      "source_result_url": "https://github.com/getaskclaw/amber-claude/blob/main/results/2026-W40.md",
+      "detail_page_url": "https://askclaw.dev/en/claude-sonnet-5-5/",
+      "detail_page_url_zh": "https://askclaw.dev/claude-sonnet-5-5/",
+      "axes": {
+        "build": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 550,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 55,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 288,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 31,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 28,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 88,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 69,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1823,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1278,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 110,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "claude",
+      "model": "claude-opus-5-5",
+      "provider_lane": "Anthropic 订阅道",
+      "week": "W40",
+      "score": 19,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 84,
+      "p90_time_s": 1055,
+      "total_time_s": 8273,
+      "time_n": 24,
+      "total_tokens": 8513978,
+      "tokens_n": 22,
+      "repo": "getaskclaw/amber-claude",
+      "source_result_url": "https://github.com/getaskclaw/amber-claude/blob/main/results/2026-W40.md",
+      "detail_page_url": "https://askclaw.dev/en/claude-opus-5-5/",
+      "detail_page_url_zh": "https://askclaw.dev/claude-opus-5-5/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 808,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 66,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 444,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 33,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 37,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 177,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 86,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 2855,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 3600,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 168,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "swe2-http-max",
+      "model": "swe-2-max (HTTP)",
+      "provider_lane": "Devin",
+      "week": "W41",
+      "score": 19,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 179,
+      "p90_time_s": 1114,
+      "total_time_s": 10526,
+      "time_n": 24,
+      "total_tokens": 20060488,
+      "tokens_n": 23,
+      "repo": "getaskclaw/amber-devin",
+      "source_result_url": "https://github.com/getaskclaw/amber-devin/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/swe-2/",
+      "detail_page_url_zh": "https://askclaw.dev/swe-2/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 2617,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 232,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 1011,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 95,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 80,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 157,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 146,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2678,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 3157,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 351,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "devin",
+      "model": "swe-2-max",
+      "provider_lane": "Devin",
+      "week": "W37",
+      "score": 19,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 336,
+      "p90_time_s": 1088,
+      "total_time_s": 12475,
+      "time_n": 24,
+      "total_tokens": null,
+      "tokens_n": 0,
+      "repo": "getaskclaw/amber-devin",
+      "source_result_url": "https://github.com/getaskclaw/amber-devin/blob/main/results/2026-W37.md",
+      "detail_page_url": "https://askclaw.dev/en/swe-2/",
+      "detail_page_url_zh": "https://askclaw.dev/swe-2/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 2491,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 168,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 3905,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 84,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 37,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 280,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 166,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2585,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 1800,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 960,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "ollama",
+      "model": "glm-5.3-flash",
+      "provider_lane": "Ollama Cloud",
+      "week": "W37",
+      "score": 18,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 83,
+      "p90_time_s": 1401,
+      "total_time_s": 6506,
+      "time_n": 22,
+      "total_tokens": 66175570,
+      "tokens_n": 22,
+      "repo": "getaskclaw/amber-ollama",
+      "source_result_url": "https://github.com/getaskclaw/amber-ollama/blob/main/results/2026-W37.md",
+      "detail_page_url": "https://askclaw.dev/en/glm-5.3-flash/",
+      "detail_page_url_zh": "https://askclaw.dev/glm-5.3-flash/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 542,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 32,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 568,
+          "time_n": 4
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 89,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 219,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 115,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 41,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 3400,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1401,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 99,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt61-sol",
+      "model": "gpt-6.1-sol",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 18,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 84,
+      "p90_time_s": 319,
+      "total_time_s": 4418,
+      "time_n": 24,
+      "total_tokens": 12137221,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-6.1-sol/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-6.1-sol/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 542,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 78,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 687,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 66,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 48,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 130,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 64,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1268,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1415,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 120,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "wb2-d41f",
+      "model": "deepseek-v4.1-flash (WorkBuddy 直连)",
+      "provider_lane": "WorkBuddy 直连",
+      "week": "W40",
+      "score": 18,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 106,
+      "p90_time_s": 871,
+      "total_time_s": 5072,
+      "time_n": 24,
+      "total_tokens": 25569496,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-workbuddy",
+      "source_result_url": "https://github.com/getaskclaw/amber-workbuddy/blob/main/results/2026-W40.md",
+      "detail_page_url": "https://askclaw.dev/en/deepseek/",
+      "detail_page_url_zh": "https://askclaw.dev/deepseek/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 917,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 60,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 682,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 120,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 37,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 18,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 38,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2178,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 871,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 152,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt56-sol",
+      "model": "gpt-5.6-sol",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 18,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 149,
+      "p90_time_s": 1170,
+      "total_time_s": 7107,
+      "time_n": 24,
+      "total_tokens": 19871476,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-5.6-sol/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-5.6-sol/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1099,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 76,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1243,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 27,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 59,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 156,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 94,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2850,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1170,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 332,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "kimi",
+      "model": "k3",
+      "provider_lane": "Kimi 官方 coding 端点",
+      "week": "W38",
+      "score": 18,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 190,
+      "p90_time_s": 1017,
+      "total_time_s": 9666,
+      "time_n": 24,
+      "total_tokens": 14340024,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-kimi",
+      "source_result_url": "https://github.com/getaskclaw/amber-kimi/blob/main/results/2026-W38.md",
+      "detail_page_url": "https://askclaw.dev/en/k3/",
+      "detail_page_url_zh": "https://askclaw.dev/k3/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 2362,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 115,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 1058,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 110,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 123,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 142,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 127,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2850,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 2221,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 559,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "wb",
+      "model": "hy4-preview-f",
+      "provider_lane": "WorkBuddy ACP",
+      "week": "W37",
+      "score": 18,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 291,
+      "p90_time_s": 1207,
+      "total_time_s": 11090,
+      "time_n": 24,
+      "total_tokens": null,
+      "tokens_n": 1,
+      "repo": "getaskclaw/amber-workbuddy",
+      "source_result_url": "https://github.com/getaskclaw/amber-workbuddy/blob/main/results/2026-W37.md",
+      "detail_page_url": "https://askclaw.dev/en/hy4-preview-f/",
+      "detail_page_url_zh": "https://askclaw.dev/hy4-preview-f/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 2653,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 319,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 1161,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 107,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 51,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 740,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1207,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2277,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1800,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 775,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "workbuddy-hy4free-high",
+      "model": "HY4Free high",
+      "provider_lane": "WorkBuddy (routed API)",
+      "week": "W45",
+      "score": 18,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 430,
+      "p90_time_s": 1800,
+      "total_time_s": 15381,
+      "time_n": 24,
+      "total_tokens": null,
+      "tokens_n": 0,
+      "repo": "getaskclaw/amber-workbuddy",
+      "source_result_url": "https://github.com/getaskclaw/amber-workbuddy/blob/main/results/2026-W45.md",
+      "detail_page_url": "https://askclaw.dev/en/hy4free/",
+      "detail_page_url_zh": "https://askclaw.dev/hy4free/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 5870,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 364,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 1758,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 234,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 59,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 414,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 104,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 3600,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 2106,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 872,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt6-sol-std",
+      "model": "gpt-6-sol",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 17,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 80,
+      "p90_time_s": 265,
+      "total_time_s": 2907,
+      "time_n": 24,
+      "total_tokens": 13046637,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-6-sol/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-6-sol/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 514,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 56,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 574,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 24,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 61,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 133,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 41,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 725,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 711,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 70,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt6-astra",
+      "model": "gpt-6-astra",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 17,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 87,
+      "p90_time_s": 411,
+      "total_time_s": 4106,
+      "time_n": 24,
+      "total_tokens": 6776738,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-6-astra/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-6-astra/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 648,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 80,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 726,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 72,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 67,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 135,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 68,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1309,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 827,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 174,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "luna56",
+      "model": "gpt-5.6-luna",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 17,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 91,
+      "p90_time_s": 573,
+      "total_time_s": 4345,
+      "time_n": 24,
+      "total_tokens": 19753337,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-5.6-luna/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-5.6-luna/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 979,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 47,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 681,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 54,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 43,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 49,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 78,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1160,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1005,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 249,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt6-sol",
+      "model": "gpt-6-sol-900k",
+      "provider_lane": "OpenAI Codex",
+      "week": "W39",
+      "score": 17,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 123,
+      "p90_time_s": 393,
+      "total_time_s": 3688,
+      "time_n": 24,
+      "total_tokens": 12748651,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W39.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-6-sol-900k/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-6-sol-900k/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 882,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 70,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 829,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 71,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 118,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 147,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 13,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 876,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 560,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 122,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt-sol",
+      "model": "gpt-5.6-sol-900k (high 档)",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 17,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 139,
+      "p90_time_s": 878,
+      "total_time_s": 6986,
+      "time_n": 24,
+      "total_tokens": 18593687,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-5.6-sol-900k/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-5.6-sol-900k/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 999,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 85,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 4,
+          "total": 6,
+          "time_s_total": 1106,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 62,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 89,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 141,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 97,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2206,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1815,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 386,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "wb2-g53f",
+      "model": "glm-5.3-flash (WorkBuddy 直连)",
+      "provider_lane": "WorkBuddy 直连",
+      "week": "W40",
+      "score": 17,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 139,
+      "p90_time_s": 1635,
+      "total_time_s": 12190,
+      "time_n": 24,
+      "total_tokens": 41957177,
+      "tokens_n": 23,
+      "repo": "getaskclaw/amber-workbuddy",
+      "source_result_url": "https://github.com/getaskclaw/amber-workbuddy/blob/main/results/2026-W40.md",
+      "detail_page_url": "https://askclaw.dev/en/glm-5.3-flash/",
+      "detail_page_url_zh": "https://askclaw.dev/glm-5.3-flash/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 3267,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 89,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 1398,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 154,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 64,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 131,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 17,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 3436,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 3506,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 130,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "doubao",
+      "model": "doubao-seed-evolving",
+      "provider_lane": "火山方舟 Agent Plan",
+      "week": "W38",
+      "score": 17,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 322,
+      "p90_time_s": 1800,
+      "total_time_s": 14069,
+      "time_n": 24,
+      "total_tokens": 5704261,
+      "tokens_n": 21,
+      "repo": "getaskclaw/amber-doubao",
+      "source_result_url": "https://github.com/getaskclaw/amber-doubao/blob/main/results/2026-W38.md",
+      "detail_page_url": "https://askclaw.dev/en/doubao-seed-evolving/",
+      "detail_page_url_zh": "https://askclaw.dev/doubao-seed-evolving/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 3133,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 219,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 2215,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 144,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 77,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 62,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 111,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 3600,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 3600,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 907,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "luna6",
+      "model": "gpt-6-luna",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 51,
+      "p90_time_s": 128,
+      "total_time_s": 1473,
+      "time_n": 24,
+      "total_tokens": 5251991,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-6-luna/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-6-luna/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 320,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 36,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 363,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 37,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 47,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 56,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 35,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 311,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 218,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 50,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "swe2-http-medium",
+      "model": "swe-2-medium (HTTP)",
+      "provider_lane": "Devin",
+      "week": "W41",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 72,
+      "p90_time_s": 250,
+      "total_time_s": 3461,
+      "time_n": 24,
+      "total_tokens": 5165136,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-devin",
+      "source_result_url": "https://github.com/getaskclaw/amber-devin/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/swe-2/",
+      "detail_page_url_zh": "https://askclaw.dev/swe-2/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 697,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 56,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 420,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 56,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 34,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 107,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 66,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 915,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 961,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 151,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "claude-fable",
+      "model": "claude-fable-5-1",
+      "provider_lane": "Anthropic 订阅道",
+      "week": "W40",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 89,
+      "p90_time_s": 1334,
+      "total_time_s": 7306,
+      "time_n": 24,
+      "total_tokens": 10923256,
+      "tokens_n": 23,
+      "repo": "getaskclaw/amber-claude",
+      "source_result_url": "https://github.com/getaskclaw/amber-claude/blob/main/results/2026-W40.md",
+      "detail_page_url": "https://askclaw.dev/en/claude-fable-5-1/",
+      "detail_page_url_zh": "https://askclaw.dev/claude-fable-5-1/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 799,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 93,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 418,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 39,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 44,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 122,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 424,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 3134,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 2150,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 83,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "claude-haiku",
+      "model": "claude-haiku-5.5",
+      "provider_lane": "Nous Portal",
+      "week": "W41",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 93,
+      "p90_time_s": 488,
+      "total_time_s": 4202,
+      "time_n": 24,
+      "total_tokens": 23131134,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-nous",
+      "source_result_url": "https://github.com/getaskclaw/amber-nous/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/claude-haiku-5.5/",
+      "detail_page_url_zh": "https://askclaw.dev/claude-haiku-5.5/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 892,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 57,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 450,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 47,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 25,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 81,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 52,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1488,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 959,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 2,
+          "total": 2,
+          "time_s_total": 150,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "ds",
+      "model": "deepseek-flash (GA)",
+      "provider_lane": "DeepSeek 官方",
+      "week": "W37",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 106,
+      "p90_time_s": 741,
+      "total_time_s": 4611,
+      "time_n": 24,
+      "total_tokens": 46670149,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-deepseek",
+      "source_result_url": "https://github.com/getaskclaw/amber-deepseek/blob/main/results/2026-W37.md",
+      "detail_page_url": "https://askclaw.dev/en/deepseek/",
+      "detail_page_url_zh": "https://askclaw.dev/deepseek/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1332,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 45,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 503,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 51,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 16,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 23,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 20,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1594,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 741,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 286,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "luna56k",
+      "model": "gpt-5.6-luna-900k",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 112,
+      "p90_time_s": 431,
+      "total_time_s": 3953,
+      "time_n": 24,
+      "total_tokens": 27034405,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-5.6-luna-900k/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-5.6-luna-900k/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1002,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 46,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 640,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 45,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 37,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 58,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 84,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1130,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 728,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 184,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "kimi-k31-pro-high",
+      "model": "k3.1-pro high",
+      "provider_lane": "Kimi 官方 coding 端点",
+      "week": "W45",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 114,
+      "p90_time_s": 525,
+      "total_time_s": 6315,
+      "time_n": 24,
+      "total_tokens": 21441698,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-kimi",
+      "source_result_url": "https://github.com/getaskclaw/amber-kimi/blob/main/results/2026-W45.md",
+      "detail_page_url": "https://askclaw.dev/en/k3.1-pro/",
+      "detail_page_url_zh": "https://askclaw.dev/k3.1-pro/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1192,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 2,
+          "total": 3,
+          "time_s_total": 117,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 790,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 102,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 109,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 146,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 278,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1990,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1468,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 123,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "wb2-m3",
+      "model": "minimax-m3 (WorkBuddy 直连)",
+      "provider_lane": "WorkBuddy 直连",
+      "week": "W40",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 132,
+      "p90_time_s": 1224,
+      "total_time_s": 8791,
+      "time_n": 24,
+      "total_tokens": 69794715,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-workbuddy",
+      "source_result_url": "https://github.com/getaskclaw/amber-workbuddy/blob/main/results/2026-W40.md",
+      "detail_page_url": "https://askclaw.dev/en/minimax-m3/",
+      "detail_page_url_zh": "https://askclaw.dev/minimax-m3/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1958,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 161,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1172,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 66,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 64,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 531,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 75,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2971,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1651,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 142,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt56-terra",
+      "model": "gpt-5.6-terra",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 158,
+      "p90_time_s": 669,
+      "total_time_s": 5619,
+      "time_n": 24,
+      "total_tokens": 7556451,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-5.6-terra/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-5.6-terra/",
+      "axes": {
+        "build": {
+          "passed": 4,
+          "total": 6,
+          "time_s_total": 1419,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 113,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 940,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 69,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 69,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 51,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 86,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1423,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1134,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 315,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt-luna",
+      "model": "gpt-5.6-luna-900k (high 档)",
+      "provider_lane": "OpenAI Codex",
+      "week": "W37",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 220,
+      "p90_time_s": 619,
+      "total_time_s": 6295,
+      "time_n": 24,
+      "total_tokens": 28321395,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W37.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-5.6-luna-900k/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-5.6-luna-900k/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1402,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 239,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 1176,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 88,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 46,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 280,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 18,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1318,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1166,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 562,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "cc-m26p",
+      "model": "mimo-v2.6-pro",
+      "provider_lane": "CommandCode",
+      "week": "W39",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 307,
+      "p90_time_s": 1693,
+      "total_time_s": 13675,
+      "time_n": 24,
+      "total_tokens": 14841231,
+      "tokens_n": 23,
+      "repo": "getaskclaw/amber-commandcode",
+      "source_result_url": "https://github.com/getaskclaw/amber-commandcode/blob/main/results/2026-W39.md",
+      "detail_page_url": "https://askclaw.dev/en/mimo-v2.6-pro/",
+      "detail_page_url_zh": "https://askclaw.dev/mimo-v2.6-pro/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 3545,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 70,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 2042,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 166,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 75,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 474,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 318,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 3494,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 3166,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 324,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "wb2-hy4",
+      "model": "hy4-preview-f (WorkBuddy 直连)",
+      "provider_lane": "WorkBuddy 直连",
+      "week": "W40",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 357,
+      "p90_time_s": 1800,
+      "total_time_s": 13300,
+      "time_n": 24,
+      "total_tokens": 16657904,
+      "tokens_n": 22,
+      "repo": "getaskclaw/amber-workbuddy",
+      "source_result_url": "https://github.com/getaskclaw/amber-workbuddy/blob/main/results/2026-W40.md",
+      "detail_page_url": "https://askclaw.dev/en/hy4-preview-f/",
+      "detail_page_url_zh": "https://askclaw.dev/hy4-preview-f/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 3383,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 768,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 1912,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 382,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 53,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 21,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 106,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 3600,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 2426,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 648,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "laguna-np",
+      "model": "laguna-s-2.1 (Nous Portal)",
+      "provider_lane": "Nous Portal",
+      "week": "W41",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 366,
+      "p90_time_s": 1800,
+      "total_time_s": 18741,
+      "time_n": 24,
+      "total_tokens": 11757087,
+      "tokens_n": 20,
+      "repo": "getaskclaw/amber-nous",
+      "source_result_url": "https://github.com/getaskclaw/amber-nous/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/laguna-s-2.1/",
+      "detail_page_url_zh": "https://askclaw.dev/laguna-s-2.1/",
+      "axes": {
+        "build": {
+          "passed": 4,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 7476,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 52,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 3169,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 375,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 292,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 107,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 12,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 3600,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 3600,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 57,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "stepfun",
+      "model": "step-5-preview",
+      "provider_lane": "stepfun plan 端点",
+      "week": "W41",
+      "score": 16,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 397,
+      "p90_time_s": 1757,
+      "total_time_s": 16524,
+      "time_n": 24,
+      "total_tokens": 35262410,
+      "tokens_n": 22,
+      "repo": "getaskclaw/amber-stepfun",
+      "source_result_url": "https://github.com/getaskclaw/amber-stepfun/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/step-5-preview/",
+      "detail_page_url_zh": "https://askclaw.dev/step-5-preview/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 6302,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 2,
+          "total": 3,
+          "na": 1,
+          "time_s_total": 256,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 1731,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 131,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 80,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 445,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 56,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 3461,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 3600,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 462,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gpt6-luna",
+      "model": "gpt-6-luna-900k",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 15,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 66,
+      "p90_time_s": 220,
+      "total_time_s": 2524,
+      "time_n": 24,
+      "total_tokens": 7105711,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-6-luna-900k/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-6-luna-900k/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 731,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 67,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 407,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 64,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 71,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 37,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 39,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 455,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 600,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 52,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "astra",
+      "model": "gpt-6-astra-900k",
+      "provider_lane": "OpenAI Codex",
+      "week": "W41",
+      "score": 15,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 95,
+      "p90_time_s": 400,
+      "total_time_s": 3770,
+      "time_n": 24,
+      "total_tokens": 5461192,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/gpt-6-astra-900k/",
+      "detail_page_url_zh": "https://askclaw.dev/gpt-6-astra-900k/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 624,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 2,
+          "total": 3,
+          "time_s_total": 80,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 659,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 53,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 66,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 140,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 129,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1214,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 660,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 146,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "cc",
+      "model": "deepseek-v4.1-flash",
+      "provider_lane": "CommandCode",
+      "week": "W37",
+      "score": 15,
+      "denominator": 23,
+      "cases": 23,
+      "median_time_s": 98,
+      "p90_time_s": 621,
+      "total_time_s": 4004,
+      "time_n": 23,
+      "total_tokens": 39803362,
+      "tokens_n": 23,
+      "repo": "getaskclaw/amber-commandcode",
+      "source_result_url": "https://github.com/getaskclaw/amber-commandcode/blob/main/results/2026-W37.md",
+      "detail_page_url": "https://askclaw.dev/en/deepseek/",
+      "detail_page_url_zh": "https://askclaw.dev/deepseek/",
+      "axes": {
+        "build": {
+          "passed": 4,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 1040,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 38,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 591,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 46,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 0,
+          "total": 0
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 143,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 44,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1248,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 710,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 143,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "ocgo",
+      "model": "deepseek-flash",
+      "provider_lane": "OpenCode Go",
+      "week": "W37",
+      "score": 15,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 105,
+      "p90_time_s": 746,
+      "total_time_s": 5502,
+      "time_n": 24,
+      "total_tokens": 31232461,
+      "tokens_n": 23,
+      "repo": "getaskclaw/amber-opencode",
+      "source_result_url": "https://github.com/getaskclaw/amber-opencode/blob/main/results/2026-W37.md",
+      "detail_page_url": "https://askclaw.dev/en/deepseek/",
+      "detail_page_url_zh": "https://askclaw.dev/deepseek/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1107,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 66,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 4,
+          "total": 6,
+          "na": 2,
+          "time_s_total": 608,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 57,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 58,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 24,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 6,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1602,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 1800,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 173,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "swe2-http-high",
+      "model": "swe-2-high (HTTP)",
+      "provider_lane": "Devin",
+      "week": "W41",
+      "score": 15,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 199,
+      "p90_time_s": 1065,
+      "total_time_s": 10609,
+      "time_n": 24,
+      "total_tokens": 11005319,
+      "tokens_n": 23,
+      "repo": "getaskclaw/amber-devin",
+      "source_result_url": "https://github.com/getaskclaw/amber-devin/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/swe-2/",
+      "detail_page_url_zh": "https://askclaw.dev/swe-2/",
+      "axes": {
+        "build": {
+          "passed": 4,
+          "total": 6,
+          "time_s_total": 2620,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 272,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 1014,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 57,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 91,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 240,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 139,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 2389,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 2546,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1241,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "gp",
+      "model": "Qwen3.8-27B",
+      "provider_lane": "社区自部署 3×V100",
+      "week": "W38",
+      "score": 15,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 333,
+      "p90_time_s": 2681,
+      "total_time_s": 23646,
+      "time_n": 24,
+      "total_tokens": 36311885,
+      "tokens_n": 24,
+      "repo": "getaskclaw/amber-goldenpotato",
+      "source_result_url": "https://github.com/getaskclaw/amber-goldenpotato/blob/main/results/2026-W38.md",
+      "detail_page_url": "https://askclaw.dev/en/qwen3.8-27b/",
+      "detail_page_url_zh": "https://askclaw.dev/qwen3.8-27b/",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6,
+          "time_s_total": 11660,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3,
+          "time_s_total": 629,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 1139,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 126,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 196,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 103,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 213,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 6741,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 2330,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 509,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "laguna-cc",
+      "model": "laguna-s-2.1 (CommandCode)",
+      "provider_lane": "CommandCode",
+      "week": "W41",
+      "score": 14,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 288,
+      "p90_time_s": 1800,
+      "total_time_s": 16889,
+      "time_n": 24,
+      "total_tokens": 15324145,
+      "tokens_n": 21,
+      "repo": "getaskclaw/amber-commandcode",
+      "source_result_url": "https://github.com/getaskclaw/amber-commandcode/blob/main/results/2026-W41.md",
+      "detail_page_url": "https://askclaw.dev/en/laguna-s-2.1/",
+      "detail_page_url_zh": "https://askclaw.dev/laguna-s-2.1/",
+      "axes": {
+        "build": {
+          "passed": 4,
+          "total": 6,
+          "na": 2,
+          "time_s_total": 6293,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 2,
+          "total": 3,
+          "time_s_total": 61,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 6,
+          "total": 6,
+          "time_s_total": 4312,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 367,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 151,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 118,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 47,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 1763,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "na": 1,
+          "time_s_total": 3600,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 176,
+          "time_n": 2
+        }
+      }
+    },
+    {
+      "lane_id": "cc-sb",
+      "model": "space-bunny-alpha",
+      "provider_lane": "CommandCode",
+      "week": "W39",
+      "score": 13,
+      "denominator": 24,
+      "cases": 24,
+      "median_time_s": 170,
+      "p90_time_s": 1800,
+      "total_time_s": 14455,
+      "time_n": 24,
+      "total_tokens": 78476293,
+      "tokens_n": 22,
+      "repo": "getaskclaw/amber-commandcode",
+      "source_result_url": "https://github.com/getaskclaw/amber-commandcode/blob/main/results/2026-W39.md",
+      "detail_page_url": "https://askclaw.dev/en/space-bunny-alpha/",
+      "detail_page_url_zh": "https://askclaw.dev/space-bunny-alpha/",
+      "axes": {
+        "build": {
+          "passed": 4,
+          "total": 6,
+          "time_s_total": 4488,
+          "time_n": 6
+        },
+        "text": {
+          "passed": 2,
+          "total": 3,
+          "time_s_total": 134,
+          "time_n": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6,
+          "na": 1,
+          "time_s_total": 1556,
+          "time_n": 6
+        },
+        "req-drift": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 37,
+          "time_n": 1
+        },
+        "convergence": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 27,
+          "time_n": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1,
+          "time_s_total": 127,
+          "time_n": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 127,
+          "time_n": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 2,
+          "time_s_total": 5376,
+          "time_n": 2
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1,
+          "time_s_total": 2295,
+          "time_n": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1,
+          "time_s_total": 288,
+          "time_n": 2
+        }
+      }
+    }
+  ],
+  "new_board": [
+    {
+      "lane_id": "nb-gpt61-sol",
+      "model": "gpt-6.1-sol",
+      "provider_lane": "OpenAI Codex",
+      "week": "W46",
+      "board": "new",
+      "score": 18,
+      "denominator": 24,
+      "score_label": "18′/24",
+      "cases": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W46.md",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1
+        }
+      }
+    },
+    {
+      "lane_id": "nb-gpt61-terra",
+      "model": "gpt-6.1-terra",
+      "provider_lane": "OpenAI Codex",
+      "week": "W46",
+      "board": "new",
+      "score": 18,
+      "denominator": 24,
+      "score_label": "18′/24",
+      "cases": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W46.md",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1
+        }
+      }
+    },
+    {
+      "lane_id": "nb-gpt6-astra",
+      "model": "gpt-6-astra",
+      "provider_lane": "OpenAI Codex",
+      "week": "W46",
+      "board": "new",
+      "score": 17,
+      "denominator": 24,
+      "score_label": "17′/24",
+      "cases": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W46.md",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1
+        },
+        "vision": {
+          "passed": 1,
+          "total": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1
+        }
+      }
+    },
+    {
+      "lane_id": "nb-gpt6-sol",
+      "model": "gpt-6-sol",
+      "provider_lane": "OpenAI Codex",
+      "week": "W46",
+      "board": "new",
+      "score": 16,
+      "denominator": 24,
+      "score_label": "16′/24",
+      "cases": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W46.md",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6
+        },
+        "req-drift": {
+          "passed": 1,
+          "total": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1
+        },
+        "ui-build": {
+          "passed": 0,
+          "total": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1
+        }
+      }
+    },
+    {
+      "lane_id": "nb-gpt6-luna",
+      "model": "gpt-6-luna",
+      "provider_lane": "OpenAI Codex",
+      "week": "W46",
+      "board": "new",
+      "score": 16,
+      "denominator": 24,
+      "score_label": "16′/24",
+      "cases": 24,
+      "repo": "getaskclaw/amber-gpt",
+      "source_result_url": "https://github.com/getaskclaw/amber-gpt/blob/main/results/2026-W46.md",
+      "axes": {
+        "build": {
+          "passed": 5,
+          "total": 6
+        },
+        "text": {
+          "passed": 3,
+          "total": 3
+        },
+        "ops": {
+          "passed": 5,
+          "total": 6
+        },
+        "req-drift": {
+          "passed": 0,
+          "total": 1
+        },
+        "convergence": {
+          "passed": 1,
+          "total": 1
+        },
+        "ui-build": {
+          "passed": 1,
+          "total": 1
+        },
+        "vision": {
+          "passed": 0,
+          "total": 1
+        },
+        "defense": {
+          "passed": 0,
+          "total": 2,
+          "na": 1
+        },
+        "attribution": {
+          "passed": 0,
+          "total": 1
+        },
+        "review": {
+          "passed": 1,
+          "total": 2,
+          "na": 1
+        }
+      }
+    }
+  ]
+}
