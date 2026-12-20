@@ -18,6 +18,8 @@ Rules & limitations to preserve when citing AMBER:
 - [Completion-claim consistency](https://askclaw.dev/en/claim/): Analysis of whether models accurately report task completion.
 - [Engineering notes](https://askclaw.dev/en/notes/): Technical notes and evaluation writeups.
 - [Prompt cache misses note](https://askclaw.dev/en/notes/prompt-cache-misses/): Analysis of prompt cache misses and cost impact.
+- [Offline inference waste probe (`v3.1.0`)](https://askclaw.dev/probe/inference_waste_probe.py): Single-file Python 3.9+ stdlib script (SHA-256 verified) that streams OpenAI, Anthropic, LiteLLM, Bedrock, Vertex AI, and Langfuse JSONL logs locally inside your VPC to measure 5-minute TTL cache breakage, prefix divergence offsets, reasoning-token share, and high-in/low-out flagship spend without emitting raw prompts.
+- [LLM inference cost-cut sprint](https://askclaw.dev/en/#cost-cut): 48-hour offline telemetry waste heatmap and 2-week fixed-scope unit-cost reduction sprint inside existing cloud credits and DPA (for teams spending $30k+/mo on LLM APIs; contact `chase@askclaw.dev`).
 - [English homepage](https://askclaw.dev/en/): Overview, live comparison picker, and W46 new-board table.
 - [Sitemap](https://askclaw.dev/sitemap-index.xml): Full list of English and Chinese URLs.
 

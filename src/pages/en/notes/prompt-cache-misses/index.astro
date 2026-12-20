@@ -174,14 +174,22 @@ python3 inference_waste_probe.py /path/to/logs.jsonl.gz --out telemetry_summary.
   "schema": "inference_waste_probe.v3.1",
   "privacy_guarantee": "zero_raw_prompts_ephemeral_hmac_workflows_aggregate_telemetry_only",
   "workflow_naming": "ephemeral_hmac_sha256",
-  "global_hash_caps": { "prefixes_used": 137, "prefixes_max": 250000, "chunks_used": 8, "chunks_max": 400000 },
+  "global_hash_caps": { "prefixes_used": 469, "prefixes_max": 250000, "chunks_used": 89, "chunks_max": 400000 },
   "workflows": {
-    "wf_50f456f1eb7e": {
-      "requests_total": 2,
+    "wf_f3efb167d745": {
+      "requests_total": 6,
+      "warm_requests": 5,
       "models_seen": ["claude-sonnet-4-20250514"],
-      "input_tokens_p50_p90_max": [18000, 18200, 18200],
+      "input_tokens_p50_p90_max": [18080, 18160, 18200],
+      "output_tokens_p50_p90_max": [18, 18, 18],
       "reported_cache_hit_pct": 0.0,
-      "warm_exact_prefix_reuse_pct": 0.0
+      "warm_exact_prefix_ttl_5m_pct": 0.0,
+      "warm_cdc_static_chunk_ttl_5m_pct": 97.7,
+      "warm_broken_prefix_ttl_5m_gap_pct": 97.7,
+      "prefix_divergence_hist": { "at_chunk_0": 5 },
+      "thoughts_tokens_share_pct": 0.0,
+      "high_in_low_out_flagship_pct": 100.0,
+      "billed_errors": 0
     }
   }
 }`}</code></pre>
