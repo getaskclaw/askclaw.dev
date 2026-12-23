@@ -1,0 +1,510 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { route } from '../../../../utils/route';
+---
+
+<BaseLayout
+  lang="en"
+  title="Why Real AI Agent Bills Cost 2x to 9.85x More Than Cache Math ($39.1M Log Check) | AskClaw Notes"
+  description="Across $39.10M in real agent bills over 89 days (734 models, 1.23B sessions), cache-write fees and 100K prompt jumps pushed actual bills to 3.64x-9.85x simple cache math, plus three December vendor pricing changes."
+  canonicalPath="/en/notes/realized-agent-spend-and-silent-diffs/"
+  ogType="article"
+  keywords="LLM cost cutting, prompt cache write fee, Claude Haiku 5.5 100K price jump, Claude Sonnet 5.5 cache cost, ElevenLabs 2x burst pricing, AI agent bills, Bedrock, Vertex AI, OpenAI"
+  schemaType="TechArticle"
+  schemaName="Why Real AI Agent Bills Cost 2x to 9.85x More Than Cache Math ($39.1M Log Check)"
+  schemaInLanguage="en"
+>
+  <div class="wrap">
+    <article class="note-article">
+      <header class="note-head">
+        <p class="eyebrow"><a href={route('/en/notes/')}>AskClaw / NOTES</a></p>
+        <h1>Why Real AI Agent Bills Cost 2x to 9.85x More Than Cache Math</h1>
+        <p class="note-meta">AskClaw Engineering Notes &middot; 2026-12-23 &middot; 89 days (2026-09-24 to 2026-12-21) &middot; $39.10M real spend across 734 models (1.23B sessions; 2,880.9T tokens incl. low-cost Flash &amp; free tiers)</p>
+        <p class="tldr">
+          <b>Short answer.</b> Most teams guess their AI agent bill by thinking high cache hits (95%+) mean they pay close to the cheap cache-read price. Across <b>$39.10M in real agent bills</b> over 89 days, two billing rules break that guess. First, <b>cache-write fees</b> (25x to 50x higher than cache reads on Anthropic models) push real bills to <b>3.64x</b> on Claude Opus 5.5 and <b>3.75x</b> on Sonnet 5.5. Second, Claude Haiku 5.5 adds an official <b>5x price jump once a prompt passes 100K tokens</b>, pushing real bills to <b>9.85x</b> simple cache math. We also tracked three late-December doc updates at ElevenLabs and Anthropic that raise burst, background, and enterprise web-search costs without an email notice.
+        </p>
+      </header>
+
+      <section class="kpi-strip" aria-label="Key numbers from this check">
+        <div class="kpi-item">
+          <span class="kpi-label">Real Agent Spend</span>
+          <span class="kpi-val">$39.10M</span>
+          <span class="kpi-sub">89 days &middot; 1.23B sessions</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Haiku 5.5 Real / Paper</span>
+          <span class="kpi-val danger">9.85x</span>
+          <span class="kpi-sub">&gt;100K 5x jump + cache write</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Sonnet / Opus 5.5 Gap</span>
+          <span class="kpi-val danger">3.75x / 3.64x</span>
+          <span class="kpi-sub">98.9% cached token share</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Top Weekly Keep Rate</span>
+          <span class="kpi-val ok">86.9%</span>
+          <span class="kpi-sub">DeepSeek V4.1 Flash ($0.011/M)</span>
+        </div>
+      </section>
+
+      <figure class="chart-fig">
+        <p class="chart-title">Actual $/M Divided by Simple Cache Math (89 Days of Real Usage)</p>
+        <p class="chart-sub">1.0x means the real bill matches simple cache-read math. Red bars pay cache-write or 100K jump fees. Green bars have no cache-write fee.</p>
+        <svg class="chart-svg" viewBox="0 0 840 370" role="img" aria-label="Horizontal bar chart comparing actual cost to simple cache math across 10 coding models: Claude Haiku 5.5 at 9.85x, Claude Fable 5.1 at 6.94x, Claude Sonnet 5.5 at 3.75x, Claude Opus 5.5 at 3.64x, GPT-6.1 Sol at 2.89x, GPT-6.2 Astra at 2.44x, GPT-6 Luna at 2.28x, GPT-6.3 Astra at 1.89x, MiniMax-M4 at 0.89x, and DeepSeek V4.1 Flash at 0.74x.">
+          <rect x="0" y="0" width="840" height="370" fill="#ffffff"/>
+          <line x1="230" y1="16" x2="230" y2="338" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="281" y1="16" x2="281" y2="338" stroke="#0b7c88" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <line x1="485" y1="16" x2="485" y2="338" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="740" y1="16" x2="740" y2="338" stroke="#e2e8f0" stroke-width="1"/>
+
+          <text x="230" y="356" font-size="11" fill="#526071" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0x</text>
+          <text x="281" y="356" font-size="11" fill="#0b7c88" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">1.0x paper</text>
+          <text x="485" y="356" font-size="11" fill="#526071" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">5.0x</text>
+          <text x="740" y="356" font-size="11" fill="#526071" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">10.0x</text>
+
+          <text x="220" y="37" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">claude-haiku-5-5</text>
+          <rect x="230" y="23" width="502" height="20" rx="3" fill="#b42318"/>
+          <text x="740" y="37" font-size="12" fill="#b42318" font-weight="700" font-family="ui-monospace, Menlo, monospace">9.85x</text>
+
+          <text x="220" y="69" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">claude-fable-5-1</text>
+          <rect x="230" y="55" width="354" height="20" rx="3" fill="#b42318"/>
+          <text x="592" y="69" font-size="12" fill="#b42318" font-weight="700" font-family="ui-monospace, Menlo, monospace">6.94x ($27.07/sess)</text>
+
+          <text x="220" y="101" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">claude-sonnet-5-5</text>
+          <rect x="230" y="87" width="191" height="20" rx="3" fill="#c2410c"/>
+          <text x="429" y="101" font-size="12" fill="#9a3412" font-weight="700" font-family="ui-monospace, Menlo, monospace">3.75x ($3.71/sess)</text>
+
+          <text x="220" y="133" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">claude-opus-5-5</text>
+          <rect x="230" y="119" width="186" height="20" rx="3" fill="#c2410c"/>
+          <text x="424" y="133" font-size="12" fill="#9a3412" font-weight="700" font-family="ui-monospace, Menlo, monospace">3.64x ($6.47/sess)</text>
+
+          <text x="220" y="165" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">gpt-6.1-sol</text>
+          <rect x="230" y="151" width="147" height="20" rx="3" fill="#d97706"/>
+          <text x="385" y="165" font-size="12" fill="#9a3412" font-weight="700" font-family="ui-monospace, Menlo, monospace">2.89x ($1.12/sess)</text>
+
+          <text x="220" y="197" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">gpt-6.2-astra</text>
+          <rect x="230" y="183" width="124" height="20" rx="3" fill="#d97706"/>
+          <text x="362" y="197" font-size="12" fill="#9a3412" font-weight="700" font-family="ui-monospace, Menlo, monospace">2.44x ($6.17/sess)</text>
+
+          <text x="220" y="229" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">gpt-6-luna</text>
+          <rect x="230" y="215" width="116" height="20" rx="3" fill="#d97706"/>
+          <text x="354" y="229" font-size="12" fill="#9a3412" font-weight="700" font-family="ui-monospace, Menlo, monospace">2.28x ($0.011/sess)</text>
+
+          <text x="220" y="261" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">gpt-6.3-astra</text>
+          <rect x="230" y="247" width="96" height="20" rx="3" fill="#64748b"/>
+          <text x="334" y="261" font-size="12" fill="#334155" font-weight="700" font-family="ui-monospace, Menlo, monospace">1.89x ($8.70/sess)</text>
+
+          <text x="220" y="293" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">MiniMax-M4</text>
+          <rect x="230" y="279" width="45" height="20" rx="3" fill="#065f46"/>
+          <text x="285" y="293" font-size="12" fill="#065f46" font-weight="700" font-family="ui-monospace, Menlo, monospace">0.89x (no write fee, 73.0% ret.)</text>
+
+          <text x="220" y="325" font-size="12" fill="#17242b" font-weight="600" text-anchor="end" font-family="ui-monospace, Menlo, monospace">deepseek-v4.1-flash</text>
+          <rect x="230" y="311" width="38" height="20" rx="3" fill="#065f46"/>
+          <text x="285" y="325" font-size="12" fill="#065f46" font-weight="700" font-family="ui-monospace, Menlo, monospace">0.74x (no write fee, 86.9% ret.)</text>
+        </svg>
+        <figcaption>
+          Source: OpenCode public model usage data (2026-09-24 to 2026-12-21, 734 models, $39.10M total spend across 1.23B sessions; 2,880.9T total tokens are mostly $0.01/M Flash and free open models). Actual $/M is exact <code>cost / (tokens / 1e6)</code>. Paper $/M assumes all cached tokens pay only <code>cost_cache_read</code> with no cache-write fee or 100K jump.
+        </figcaption>
+      </figure>
+
+      <h2>1. Top 10 Models Where Real Bills Beat Paper Math</h2>
+      <p>
+        In multi-step coding and voice agents, cached tokens make up 97% to 99.5% of all tokens. Looking only at the cache-read price makes a model look cheap. In practice, every time a system prompt changes near the top, a tool list moves around, or a session sits idle for more than 5 minutes, the provider writes the cache again at 1.25x input price (25x to 50x the cache-read price on Anthropic models).
+      </p>
+      <p>
+        Claude Haiku 5.5 has a second jump: Anthropic's own launch post says prices jump 5x for input ($0.10 to $0.50/M), cache reads ($0.01 to $0.05/M), cache writes ($0.125 to $0.625/M), and output ($0.50 to $2.50/M) once a prompt goes past 100,000 tokens. Long agent runs cross 100K tokens all the time, which is why Haiku 5.5 averages <b>9.85x</b> its simple under-100K cache math.
+      </p>
+
+      <div class="table-wrap" role="region" aria-label="Top 10 models where actual spend exceeds simple cache math" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="num">Actual / Paper</th>
+              <th scope="col" class="num">Actual $/M</th>
+              <th scope="col" class="num">Last 14d $/M</th>
+              <th scope="col" class="num">Paper $/M</th>
+              <th scope="col" class="num">$/Session</th>
+              <th scope="col" class="num">Cached %</th>
+              <th scope="col" class="num">Weekly Ret.</th>
+              <th scope="col">Main Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="model-code">anthropic/claude-haiku-5-5</td>
+              <td class="num mult-hi">9.85x</td>
+              <td class="num">$0.0965</td>
+              <td class="num">$0.0951</td>
+              <td class="num">$0.0098</td>
+              <td class="num">$0.067</td>
+              <td class="num">97.0%</td>
+              <td class="num">69.7%</td>
+              <td>&gt;100K 5x price jump + cache writes</td>
+            </tr>
+            <tr>
+              <td class="model-code">anthropic/claude-fable-5-1</td>
+              <td class="num mult-hi">6.94x</td>
+              <td class="num">$2.9273</td>
+              <td class="num">$1.5004</td>
+              <td class="num">$0.4220</td>
+              <td class="num">$27.071</td>
+              <td class="num">97.6%</td>
+              <td class="num">36.0%</td>
+              <td>Cache write is 50x higher than read</td>
+            </tr>
+            <tr>
+              <td class="model-code">anthropic/claude-sonnet-5-5</td>
+              <td class="num mult-mid">3.75x</td>
+              <td class="num">$0.3164</td>
+              <td class="num">$0.2722</td>
+              <td class="num">$0.0844</td>
+              <td class="num">$3.709</td>
+              <td class="num">98.9%</td>
+              <td class="num">62.2%</td>
+              <td>Cache write is 25x higher than read</td>
+            </tr>
+            <tr>
+              <td class="model-code">anthropic/claude-opus-5-5</td>
+              <td class="num mult-mid">3.64x</td>
+              <td class="num">$0.6143</td>
+              <td class="num">$0.6101</td>
+              <td class="num">$0.1689</td>
+              <td class="num">$6.467</td>
+              <td class="num">98.9%</td>
+              <td class="num">57.3%</td>
+              <td>~18.5% cache-write share ($1.93M total)</td>
+            </tr>
+            <tr>
+              <td class="model-code">openai/gpt-6.1-sol</td>
+              <td class="num mult-mid">2.89x</td>
+              <td class="num">$0.3689</td>
+              <td class="num">$0.4839</td>
+              <td class="num">$0.1275</td>
+              <td class="num">$1.122</td>
+              <td class="num">99.4%</td>
+              <td class="num">66.4%</td>
+              <td>$2.00 write vs. $0.08 read; higher in last 14d</td>
+            </tr>
+            <tr>
+              <td class="model-code">openai/gpt-6.2-astra</td>
+              <td class="num mult-mid">2.44x</td>
+              <td class="num">$1.3971</td>
+              <td class="num">$1.3058</td>
+              <td class="num">$0.5729</td>
+              <td class="num">$6.165</td>
+              <td class="num">98.5%</td>
+              <td class="num">44.7%</td>
+              <td>$8.50 cache write + low weekly return</td>
+            </tr>
+            <tr>
+              <td class="model-code">openai/gpt-6-astra</td>
+              <td class="num mult-mid">2.32x</td>
+              <td class="num">$2.4401</td>
+              <td class="num">$2.1077</td>
+              <td class="num">$1.0496</td>
+              <td class="num">$8.021</td>
+              <td class="num">99.2%</td>
+              <td class="num">44.3%</td>
+              <td>$10.00 cache write + high per-session cost</td>
+            </tr>
+            <tr>
+              <td class="model-code">openai/gpt-6-luna</td>
+              <td class="num mult-mid">2.28x</td>
+              <td class="num">$0.0256</td>
+              <td class="num">$0.0256</td>
+              <td class="num">$0.0112</td>
+              <td class="num">$0.011</td>
+              <td class="num">99.1%</td>
+              <td class="num">74.5%</td>
+              <td>Steady 2.28x write fee across 10.39T tokens</td>
+            </tr>
+            <tr>
+              <td class="model-code">openai/gpt-6.2-sol</td>
+              <td class="num mult-mid">2.27x</td>
+              <td class="num">$0.3139</td>
+              <td class="num">$0.3050</td>
+              <td class="num">$0.1384</td>
+              <td class="num">$1.057</td>
+              <td class="num">98.8%</td>
+              <td class="num">61.5%</td>
+              <td>$2.125 write vs. $0.085 read</td>
+            </tr>
+            <tr>
+              <td class="model-code">openai/gpt-5.6-luna</td>
+              <td class="num mult-mid">2.18x</td>
+              <td class="num">$0.0549</td>
+              <td class="num">$0.0556</td>
+              <td class="num">$0.0252</td>
+              <td class="num">$0.041</td>
+              <td class="num">99.1%</td>
+              <td class="num">73.2%</td>
+              <td>$0.2125 write vs. $0.017 read</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Among models launched in December, <code>openai/gpt-6.3-astra</code> (out Dec 11, $181,810 spent in 10 days) is at <b>1.89x</b> paper math ($1.0624/M actual, $8.70/session), and <code>anthropic/claude-fable-5-2</code> is at <b>1.71x</b> ($1.1967/M, $13.36/session, 38.5% weekly retention).
+      </p>
+
+      <p class="scope-note">
+        <b>How we checked the numbers:</b> This table covers text and coding models with at least $15,000 in 89-day spend (not counting image models). Paper $/M is <code>Input% &times; cost_in + Cached% &times; cost_cache_read + (Output% + Reasoning%) &times; cost_out</code>. Checking Anthropic's official launch pages shows OpenCode lists Anthropic 5.5 prices at half of direct API list price (volume/batch discount). Since both actual cost and paper cost double the same way, the gap ratios (<code>3.64x</code>, <code>3.75x</code>, <code>9.85x</code>) stay the same on direct bills, while direct API buyers pay about 2x the $/M numbers in the table.
+      </p>
+
+      <h2>2. Five Cheaper Models Teams Actually Keep Using</h2>
+      <p>
+        CTOs often say no to cheaper models for one reason: if answers get worse, engineers switch back within a week. Weekly retention over 89 days of paid use filters out free-trial spikes (free launches often drop 88% to 99% the day they start charging) and shows which models developers stay on when paying real money.
+      </p>
+
+      <div class="table-wrap" role="region" aria-label="Top 5 high-retention lower-cost models" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="num">Weekly Ret.</th>
+              <th scope="col" class="num">Last 14d $/M</th>
+              <th scope="col" class="num">$/Session</th>
+              <th scope="col" class="num">14d Spend</th>
+              <th scope="col">Coding Scores</th>
+              <th scope="col">Best Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="model-code">deepseek/deepseek-v4.1-flash</td>
+              <td class="num val-ok">86.9%</td>
+              <td class="num val-ok">$0.0110</td>
+              <td class="num">$0.044</td>
+              <td class="num">$4.89M</td>
+              <td>TB 2.1: 90.6 &middot; Auto: 54.8</td>
+              <td>Main low-cost workhorse; no write fee, 1/25th of Sonnet 5.5 actual cost</td>
+            </tr>
+            <tr>
+              <td class="model-code">xiaomi/mimo-v2.6-flash</td>
+              <td class="num val-ok">84.8%</td>
+              <td class="num val-ok">$0.0040</td>
+              <td class="num">$0.009</td>
+              <td class="num">$23.4K</td>
+              <td>TB 2.1: 87.6 &middot; Auto: 52.3</td>
+              <td>Under-1-cent summaries, sorting, and fast helper agents</td>
+            </tr>
+            <tr>
+              <td class="model-code">zhipuai/glm-5.3-flash</td>
+              <td class="num val-ok">79.5%</td>
+              <td class="num">$0.0417</td>
+              <td class="num">$0.039</td>
+              <td class="num">$246.7K</td>
+              <td>TB 2.1: 84.3 &middot; TB 4.1: 37.0</td>
+              <td>Mid-level coding; no write fee, close to Haiku 5.5 TB 4.1 (40.0) at 56% less</td>
+            </tr>
+            <tr>
+              <td class="model-code">minimax/MiniMax-M4</td>
+              <td class="num val-ok">73.0%</td>
+              <td class="num">$0.0968</td>
+              <td class="num">$0.370</td>
+              <td class="num">$55.5K</td>
+              <td><b>TB 4.1: 56.6</b></td>
+              <td>Main Sonnet 5.5 swap at 36% of Sonnet's actual price</td>
+            </tr>
+            <tr>
+              <td class="model-code">openai/gpt-6-luna</td>
+              <td class="num val-ok">74.5%</td>
+              <td class="num">$0.0256</td>
+              <td class="num">$0.011</td>
+              <td class="num">$66.0K</td>
+              <td>TB 4.1: 15.2</td>
+              <td>US-only safe option; still 73% cheaper than actual Haiku 5.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="scope-note">
+        <b>Compliance note on open-weight and non-US models (DeepSeek, MiniMax, GLM, MiMo):</b> These four models are listed here only as market price benchmarks from the $39.1M log dataset. We never count non-US or off-DPA model switches in our guaranteed savings for US or EU SOC2 and HIPAA teams unless a team asks for self-hosted VPC setup.
+      </p>
+
+      <p>
+        <b>Uptime check (Dec 21 to Dec 23):</b> Relying on one vendor also adds block risk. From Dec 21 to Dec 23, our monitor logged five waves of wrong safety blocks on Claude Opus 5.6 and Opus 5.5 (blocking whole sessions on crypto and ML topics), and Anthropic staff publicly admitted some real accounts were banned by mistake. A tested backup model inside your approved cloud setup protects both your bill and your uptime.
+      </p>
+
+      <h2>3. Three December Vendor Doc Changes We Found</h2>
+      <p>
+        Daily line-by-line checks of vendor pricing and changelog pages found three late-December changes that raise voice and company bills with no price-hike email.
+      </p>
+
+      <div class="diff-list">
+        <section class="diff-item" aria-label="ElevenLabs 2x burst pricing change">
+          <div class="diff-head">
+            <h3>1. ElevenLabs: 2x Price on Burst Calls and Lower Speech Priority</h3>
+            <span class="diff-date">Seen 2026-12-20</span>
+          </div>
+          <span class="diff-url">elevenlabs.io/docs/overview/administration/workspaces/concurrency-estimator</span>
+          <p>
+            A new 143-line doc page states that calls going over your workspace's live call limit into burst mode are <b>billed at 2x the normal rate</b> and get lower speech priority. For text chats, requests over the limit do not wait in a queue.
+          </p>
+          <p>
+            In the same Dec 20 update, Reception AI overage caps opened up to <b>10x the monthly plan price</b> ($290 on Basic, $790 on Plus). Voice teams without peak limits can pay double during traffic spikes while response speed drops.
+          </p>
+        </section>
+
+        <section class="diff-item" aria-label="ElevenLabs background work billing change">
+          <div class="diff-head">
+            <h3>2. ElevenLabs Architect: Background Tasks Billed Like Live Chats</h3>
+            <span class="diff-date">Seen 2026-12-20</span>
+          </div>
+          <span class="diff-url">elevenlabs.io/docs/eleven-agents/operate/architect/pricing</span>
+          <p>
+            The updated pricing page renames Premium to Pro and adds a new <b>Background work</b> rule: scheduled Tasks and Self-improving runs pay the exact same token rate as live chats, billed to the user who turned them on. Teams that leave background loops running without spend caps build up hidden monthly costs.
+          </p>
+        </section>
+
+        <section class="diff-item" aria-label="Claude Enterprise web search default change">
+          <div class="diff-head">
+            <h3>3. Claude Enterprise: Web Search Turns On by Default on Jan 15, 2027</h3>
+            <span class="diff-date">Posted 2026-12-16 &middot; Seen 2026-12-19</span>
+          </div>
+          <span class="diff-url">claude.com/changelog/web-search-on-by-default</span>
+          <p>
+            Anthropic's changelog says that on <b>January 15, 2027</b>, web search turns on automatically for all existing Enterprise accounts that did not save a setting manually (not counting HIPAA, CMEK, and K-12 orgs) and gets added to custom chat roles. The notice states that <b>search results count toward usage</b>, which can grow both bills and data-review work unless admins turn it off before Jan 15.
+          </p>
+        </section>
+      </div>
+
+      <h2>4. Check Your Own Logs Offline (No Prompts Leave Your VPC)</h2>
+      <p>
+        Detailed SKU-level billing CSVs can show total spend on cache writes and &gt;100K tiers, but they never show which workflow or prompt field broke a warm 5-minute cache. Our single-file Python 3.9+ script (<a href="https://github.com/getaskclaw/inference-waste-probe" target="_blank" rel="noopener"><code>inference_waste_probe.py</code></a>, MIT) reads exported OpenAI, Anthropic, Bedrock, Vertex AI, or LiteLLM JSONL logs right inside your VPC. It makes zero network calls and writes out only summary numbers with one-time hashed workflow IDs.
+      </p>
+
+      <pre><code>{`# 1. Read the single-file MIT script and run self-tests
+git clone https://github.com/getaskclaw/inference-waste-probe.git
+cd inference-waste-probe
+python3 inference_waste_probe.py --self-test
+
+# 2. Check exported JSONL logs offline inside your VPC
+python3 inference_waste_probe.py /path/to/logs.jsonl.gz --out telemetry_summary.json`}</code></pre>
+
+      <aside class="note-cta" aria-label="3-step AI cost cut audit">
+        <h2>Cut LLM Bills by 25%+ Without Switching Providers or Changing Your DPA</h2>
+        <p>
+          For Series A to D AI teams spending <b>$30k to $250k+/month</b> on AWS Bedrock, GCP Vertex, Anthropic, or OpenAI. Every dollar of guaranteed savings stays inside your current cloud providers and existing DPAs.
+        </p>
+        <p>
+          <b>Step 0 &middot; Free 24h Waste Check (No Calls, No Repo Access):</b> Send a SKU-level monthly billing CSV (usage export, zero prompts and zero user data) or run our offline script locally. In 24 hours we send a 1-page savings check showing your total leaks across cache-write fees (3.64x&ndash;9.85x) and &gt;100K tiers. If we cannot find at least <b>25% or $10,000/month</b> (whichever comes first) in safe same-provider savings, we tell you upfront and do not offer Phase 1.
+        </p>
+        <p>
+          <b>Step 1 &middot; $3,500 Phase 1 Audit &amp; Config Plan (48&ndash;72h):</b> No repo access and no long InfoSec review. One-time invoice via ACH or Wire (W-8BEN ready). Delivered <b>48&ndash;72h after we get your offline script summary or token-count metadata</b> (zero prompts). You get: (1) a route-level leak map benchmarked against this $39.1M dataset; (2) same-DPA cache, TTL, and tier config changes your team can ship behind a feature flag in under 2 hours; (3) speed and quality checks plus a 5-minute rollback list. <b>100% refund</b> if past-log checks do not prove at least <b>25% or $10,000/month</b> in safe same-DPA savings (whichever comes first, with no model downgrades).
+        </p>
+        <p>
+          <b>Step 2 &middot; $15k&ndash;$20k 2-Week Sprint (Optional, $3,500 Credited in Full):</b> Want us to write the PRs and run a 200-case shadow test on your real workload before going live? Your $3,500 Phase 1 fee counts 100% toward the sprint.
+        </p>
+        <Fragment set:html="<!--email_off-->" />
+        <div class="cta-links">
+          <a class="cta-btn" href="mailto:chase@askclaw.dev?subject=Free%2024h%20LLM%20Waste%20Check">Email chase@askclaw.dev &rarr;</a>
+          <a class="cta-btn-sec" href="https://github.com/getaskclaw/inference-waste-probe" target="_blank" rel="noopener">View Offline Script on GitHub</a>
+          <a class="cta-text-link" href={route('/en/#cost-cut')}>Cost-cut terms</a>
+        </div>
+        <Fragment set:html="<!--/email_off-->" />
+        <p class="cta-footnote">
+          No raw prompts, customer data, or repo access needed for Step 0 or Step 1. Billing CSVs and log summaries are used only for your check and deleted when you ask.
+        </p>
+      </aside>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .note-article { max-width: 820px; margin: 0 auto; padding: 44px 0 72px; }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); }
+  .eyebrow a { color: var(--teal-dark); text-decoration: none; }
+  .eyebrow a:hover { text-decoration: underline; }
+  .note-head h1 { font-size: clamp(1.75rem, 3.8vw, 2.25rem); line-height: 1.22; letter-spacing: -0.025em; margin: 12px 0 0; }
+  .note-meta { color: var(--sub); font-size: 13.5px; margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 20px; margin: 22px 0 24px; font-size: 15.5px; line-height: 1.65;
+  }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+  .kpi-item { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .kpi-label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+  .kpi-val { display: block; font-size: 21px; line-height: 1.2; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi-val.danger { color: #b42318; }
+  .kpi-val.ok { color: #065f46; }
+  .kpi-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+  .chart-fig { margin: 0 0 28px; padding: 18px 20px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .chart-title { margin: 0 0 4px !important; font-size: 15.5px !important; font-weight: 700; color: var(--ink); }
+  .chart-sub { margin: 0 0 12px !important; font-size: 13.5px !important; color: var(--sub); }
+  .chart-svg { display: block; width: 100%; height: auto; }
+  .chart-fig figcaption { color: var(--sub); font-size: 12.5px; line-height: 1.5; margin-top: 10px; }
+
+  .note-article h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; margin: 36px 0 12px; }
+  .note-article p { margin: 14px 0; line-height: 1.72; font-size: 15.5px; }
+  .scope-note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 13px 16px; font-size: 14px !important; line-height: 1.6 !important; color: var(--sub);
+  }
+  .scope-note b { color: var(--ink); }
+  .note-article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em; background: rgba(23, 36, 43, 0.06); padding: 1px 5px; border-radius: 4px; color: var(--ink);
+  }
+  .note-article pre {
+    margin: 14px 0 22px; padding: 16px 18px; border-radius: 10px;
+    background: #17242b; color: #eef5f7; overflow-x: auto; line-height: 1.55; font-size: 13.5px;
+  }
+  .note-article pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  .table-wrap { margin: 18px 0 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: rgba(11, 124, 136, 0.05); font-size: 12px; font-weight: 700; color: var(--sub); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .model-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .mult-hi { color: #b42318; font-weight: 700; }
+  .mult-mid { color: #9a3412; font-weight: 700; }
+  .val-ok { color: #065f46; font-weight: 700; }
+
+  .diff-list { display: grid; gap: 14px; margin: 16px 0 22px; }
+  .diff-item { padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .diff-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .diff-head h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+  .diff-date { font-size: 12px; font-family: ui-monospace, Menlo, monospace; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .diff-url { display: block; margin-bottom: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--sub); word-break: break-all; }
+  .diff-item p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.65; }
+
+  .note-cta {
+    margin-top: 38px; padding: 22px 24px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--teal);
+  }
+  .note-cta h2 { margin: 0 0 12px; font-size: 19px; }
+  .note-cta p { font-size: 14.5px; margin: 0 0 12px; color: var(--ink); line-height: 1.65; }
+  .cta-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 12px; }
+  .cta-btn {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 700;
+    background: var(--teal-dark); color: #fff; text-decoration: none;
+  }
+  .cta-btn:hover { text-decoration: none; background: #096670; }
+  .cta-btn-sec {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--line); background: transparent; color: var(--ink); text-decoration: none;
+  }
+  .cta-btn-sec:hover { text-decoration: none; border-color: var(--teal); }
+  .cta-text-link { font-size: 14px; font-weight: 600; color: var(--teal-dark); }
+  .cta-footnote { margin: 0 !important; font-size: 12.5px !important; color: var(--sub) !important; }
+
+  @media (max-width: 720px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .note-article { padding: 28px 0 56px; }
+    .note-cta { padding: 18px; }
+    th, td { padding: 9px 10px; font-size: 13px; }
+  }
+  @media (max-width: 440px) {
+    .kpi-strip { grid-template-columns: 1fr; }
+  }
+</style>

@@ -124,29 +124,30 @@ const repos = [
     <section slot="top" class="cost-cut glass" id="cost-cut" aria-labelledby="cost-cut-title">
       <div class="cc-grid">
         <div class="cc-main">
-          <p class="cc-kicker">PILOT SLOTS OPEN · 2-WEEK SPRINT</p>
-          <h2 id="cost-cut-title">Cut LLM inference costs without switching providers</h2>
-          <p class="cc-sub">For Series A/B AI teams spending $30k–$200k/mo on Bedrock, Vertex AI, or OpenAI.</p>
+          <p class="cc-kicker">PILOT SLOTS OPEN · SAME-DPA COST CUT</p>
+          <h2 id="cost-cut-title">Cut LLM bills by 25%+ without switching providers or changing your DPA</h2>
+          <p class="cc-sub">For Series A to D AI teams spending $30k–$250k+/mo on AWS Bedrock, GCP Vertex, Anthropic, or OpenAI.</p>
           <ul class="cc-list">
-            <li><b>48h offline VPC probe</b> — Zero-dependency stdlib Python script (O(1) RAM, SHA-256 chunk hashes only). No live proxy; no raw prompts leave your cloud.</li>
-            <li><b>Target 25%–45% unit cost drop in 2 weeks</b> — Prefix-cache and same-cloud tiering PRs validated on 200 hard edge cases inside existing cloud credits &amp; DPA.</li>
-            <li><b>$15k–$20k fixed scope</b> — $3,500 refundable kickoff; 100% money back if verified unit savings fall below 25% (metric &amp; quality guardrails locked in SOW).</li>
+            <li><b>Step 0 · Free 24h Waste Check</b> — Send a SKU-level monthly billing CSV (usage export) or run our offline Python script locally (zero prompts, zero user data). If we cannot find at least 25% or $10,000/mo (whichever comes first) in safe same-provider savings, we tell you upfront and do not offer Phase 1.</li>
+            <li><b>Step 1 · $3,500 Phase 1 Audit &amp; Config Plan (48–72h)</b> — No repo access and no long InfoSec review (ACH/Wire, W-8BEN ready). Delivered 48–72h after we get your offline script summary or token-count metadata. Route-level leak map, same-DPA cache/TTL/tier config diffs you can ship in under 2 hours, plus speed/quality checks and a 5-minute rollback list. 100% refund if past-log checks do not prove at least 25% or $10,000/mo in safe same-DPA savings (whichever comes first, with no model downgrades).</li>
+            <li><b>Step 2 · $15k–$20k 2-Week Sprint (Optional)</b> — Want us to ship the PRs and run a 200-case shadow test on your real traffic? Your $3,500 Phase 1 fee counts 100% toward the sprint.</li>
           </ul>
           <Fragment set:html="<!--email_off-->" />
           <div class="cc-actions">
-            <a class="cc-btn" href="mailto:chase@askclaw.dev?subject=Offline%20inference%20waste%20probe">Request the offline probe →</a>
-            <a class="cc-btn-sec" href={route('/probe/inference_waste_probe.py')} target="_blank" rel="noopener">Inspect probe source (.py)</a>
+            <a class="cc-btn" href="mailto:chase@askclaw.dev?subject=Free%2024h%20LLM%20Waste%20Check">Request free 24h check →</a>
+            <a class="cc-btn-sec" href="https://github.com/getaskclaw/inference-waste-probe" target="_blank" rel="noopener">Inspect offline script (GitHub)</a>
             <a class="cc-mail" href="mailto:chase@askclaw.dev">chase@askclaw.dev</a>
           </div>
           <Fragment set:html="<!--/email_off-->" />
           <p class="cc-meta"><b>Investors:</b> know a portco spending $30k+/mo on LLM APIs? An intro to their CTO is enough. · Run by Chase (<a href="https://github.com/getaskclaw" target="_blank" rel="noopener">github.com/getaskclaw</a>)</p>
         </div>
-        <aside class="cc-aside" aria-label="Benchmark motivation">
-          <p class="cc-aside-kicker">ENGINEERING MOTIVATION</p>
-          <p class="cc-stat">8.06M vs 20.06M tokens</p>
-          <p class="cc-aside-copy">Across 14 production agent replays below, models tied at 19/24 still ranged from 72 min to 2.9 hrs (2.5× token burn).</p>
-          <p class="cc-aside-note">Benchmark variance motivates the audit; customer savings are measured on your own logs and 200-case gate.</p>
-          <p class="cc-aside-link"><a href={route('/en/notes/prompt-cache-misses/')}>Read our 3.05B-token log: 42.4% of 24h uncached tokens came from model switching →</a></p>
+        <aside class="cc-aside" aria-label="Real spend data">
+          <p class="cc-aside-kicker">REAL SPEND DATA · 89 DAYS</p>
+          <p class="cc-stat">3.64x to 9.85x paper math</p>
+          <p class="cc-aside-copy">Across $39.10M in real agent logs (734 models, 1.23B sessions), cache-write fees pushed Opus 5.5 to 3.64x, Sonnet 5.5 to 3.75x, and Haiku 5.5 (&gt;100K tier) to 9.85x simple cache math.</p>
+          <p class="cc-aside-note">All guaranteed customer savings stay strictly inside your existing cloud providers and DPAs.</p>
+          <p class="cc-aside-link"><a href={route('/en/notes/realized-agent-spend-and-silent-diffs/')}>Read the $39.1M log check &amp; Dec vendor doc diffs →</a></p>
+          <p class="cc-aside-link"><a href={route('/en/notes/prompt-cache-misses/')}>Read our 3.05B-token cache miss breakdown →</a></p>
         </aside>
       </div>
     </section>

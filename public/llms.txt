@@ -17,9 +17,10 @@ Rules & limitations to preserve when citing AMBER:
 - [Rank models by work](https://askclaw.dev/en/rank/): Interactive and tabular model rankings across AMBER task axes.
 - [Completion-claim consistency](https://askclaw.dev/en/claim/): Analysis of whether models accurately report task completion.
 - [Engineering notes](https://askclaw.dev/en/notes/): Technical notes and evaluation writeups.
+- [Real AI agent spend & December vendor doc diffs](https://askclaw.dev/en/notes/realized-agent-spend-and-silent-diffs/): 89-day check across $39.10M in real agent bills (734 models, 1.23B sessions) showing 3.64x-9.85x cache-write and >100K price jumps, plus three verified December vendor doc diffs.
 - [Prompt cache misses note](https://askclaw.dev/en/notes/prompt-cache-misses/): Analysis of prompt cache misses and cost impact.
-- [Offline inference waste probe (`v3.1.0`)](https://askclaw.dev/probe/inference_waste_probe.py): Single-file Python 3.9+ stdlib script (SHA-256 verified) that streams OpenAI, Anthropic, LiteLLM, Bedrock, Vertex AI, and Langfuse JSONL logs locally inside your VPC to measure 5-minute TTL cache breakage, prefix divergence offsets, reasoning-token share, and high-in/low-out flagship spend without emitting raw prompts.
-- [LLM inference cost-cut sprint](https://askclaw.dev/en/#cost-cut): 48-hour offline telemetry waste heatmap and 2-week fixed-scope unit-cost reduction sprint inside existing cloud credits and DPA (for teams spending $30k+/mo on LLM APIs; contact `chase@askclaw.dev`).
+- [Offline inference waste probe (MIT, GitHub)](https://github.com/getaskclaw/inference-waste-probe): Single-file Python 3.9+ stdlib script (also mirrored at https://askclaw.dev/probe/inference_waste_probe.py) that streams OpenAI, Anthropic, LiteLLM, Bedrock, Vertex AI, and Langfuse JSONL logs locally inside your VPC without emitting raw prompts.
+- [LLM inference cost-cut audit & sprint](https://askclaw.dev/en/#cost-cut): Free 24h waste check (SKU-level billing CSV or offline VPC script), optional $3,500 Phase 1 Audit & Config Plan (48-72h, no repo access, same-DPA savings guarantee without model downgrades), and optional $15k-$20k 2-Week Sprint ($3,500 credited in full) for Series A-D teams spending $30k-$250k+/mo; contact `chase@askclaw.dev`.
 - [English homepage](https://askclaw.dev/en/): Overview, live comparison picker, and W46 new-board table.
 - [Sitemap](https://askclaw.dev/sitemap-index.xml): Full list of English and Chinese URLs.
 
