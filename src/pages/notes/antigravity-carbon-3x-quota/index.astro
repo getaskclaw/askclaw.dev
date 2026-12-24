@@ -63,11 +63,9 @@ import { route } from '../../../utils/route';
               <th>实测组</th>
               <th>模型</th>
               <th class="num">输入 / 输出</th>
-              <th class="num">官方 API 价 (1x)</th>
+              <th class="num">API 价 (1x)</th>
               <th class="num">实扣 &Delta;5h</th>
-              <th class="num">实扣 &Delta;周</th>
-              <th class="num">&Delta;5h / &Delta;周</th>
-              <th class="num">折算池扣额 (@ $600)</th>
+              <th class="num">池扣额 (@$600)</th>
               <th class="num">实扣 / API</th>
             </tr>
           </thead>
@@ -76,55 +74,45 @@ import { route } from '../../../utils/route';
               <td class="model-code">neon_in</td>
               <td class="model-code">gemini-4-neon-high</td>
               <td class="num">57,409 / 92</td>
-              <td class="num">$0.173607</td>
-              <td class="num">0.00028938</td>
-              <td class="num">0.00007235</td>
-              <td class="num">4.0000x</td>
-              <td class="num">$0.173628</td>
+              <td class="num">$0.1736</td>
+              <td class="num">0.02894%</td>
+              <td class="num">$0.1736</td>
               <td class="num val-ok">1.0001x</td>
             </tr>
             <tr>
               <td class="model-code">helium_in</td>
               <td class="model-code">gemini-helium-high</td>
               <td class="num">57,403 / 53</td>
-              <td class="num">$0.086502</td>
-              <td class="num">0.00014418</td>
-              <td class="num">0.00003605</td>
-              <td class="num">4.0000x</td>
-              <td class="num">$0.086510</td>
+              <td class="num">$0.0865</td>
+              <td class="num">0.01442%</td>
+              <td class="num">$0.0865</td>
               <td class="num val-ok">1.0001x</td>
             </tr>
             <tr>
               <td class="model-code">neon_out</td>
               <td class="model-code">gemini-4-neon-high</td>
               <td class="num">16,480 / 11,948</td>
-              <td class="num">$0.228660</td>
-              <td class="num">0.00038111</td>
-              <td class="num">0.00009528</td>
-              <td class="num">4.0000x</td>
-              <td class="num">$0.228667</td>
+              <td class="num">$0.2287</td>
+              <td class="num">0.03811%</td>
+              <td class="num">$0.2287</td>
               <td class="num val-ok">1.0000x</td>
             </tr>
             <tr>
               <td class="model-code">carbon_in #1</td>
               <td class="model-code">gemini-4-carbon-high</td>
               <td class="num">57,398 / 109</td>
-              <td class="num">$0.231772</td>
-              <td class="num">0.00115883</td>
-              <td class="num">0.00028971</td>
-              <td class="num">4.0000x</td>
-              <td class="num mult-hi">$0.695300</td>
+              <td class="num">$0.2318</td>
+              <td class="num">0.11588%</td>
+              <td class="num mult-hi">$0.6953</td>
               <td class="num mult-hi">2.9999x</td>
             </tr>
             <tr>
               <td class="model-code">carbon_in #2</td>
               <td class="model-code">gemini-4-carbon-high</td>
               <td class="num">40,210 / 188</td>
-              <td class="num">$0.164600</td>
-              <td class="num">0.00082296</td>
-              <td class="num">0.00020576</td>
-              <td class="num">3.9997x</td>
-              <td class="num mult-hi">$0.493777</td>
+              <td class="num">$0.1646</td>
+              <td class="num">0.08230%</td>
+              <td class="num mult-hi">$0.4938</td>
               <td class="num mult-hi">2.9999x</td>
             </tr>
           </tbody>
@@ -183,8 +171,8 @@ import { route } from '../../../utils/route';
   }
 
   .table-wrap { margin: 18px 0 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
-  table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
-  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
   thead th { background: rgba(11, 124, 136, 0.05); font-size: 12px; font-weight: 700; color: var(--sub); white-space: nowrap; }
   tbody tr:last-child td { border-bottom: 0; }
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
