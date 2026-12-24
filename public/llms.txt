@@ -17,6 +17,7 @@ Rules & limitations to preserve when citing AMBER:
 - [Rank models by work](https://askclaw.dev/en/rank/): Interactive and tabular model rankings across AMBER task axes.
 - [Completion-claim consistency](https://askclaw.dev/en/claim/): Analysis of whether models accurately report task completion.
 - [Engineering notes](https://askclaw.dev/en/notes/): Technical notes and evaluation writeups.
+- [Gemini 4 Carbon 3x quota math on Antigravity Ultra 20x](https://askclaw.dev/en/notes/antigravity-carbon-3x-quota/): Five isolated 17-digit quota tests and 13,284 real turns over 6 days proving Ultra 20x caps of $600 (5h) and $2,400 (weekly), with Neon/Helium at 1.0x API price and Carbon at 3.0x ($12/$0.60/$60 per 1M, 4x Neon / 8x Helium).
 - [Real AI agent spend & December vendor doc diffs](https://askclaw.dev/en/notes/realized-agent-spend-and-silent-diffs/): 89-day check across $39.10M in real agent bills (734 models, 1.23B sessions) showing 3.64x-9.85x cache-write and >100K price jumps, plus three verified December vendor doc diffs.
 - [Prompt cache misses note](https://askclaw.dev/en/notes/prompt-cache-misses/): Analysis of prompt cache misses and cost impact.
 - [Offline inference waste probe (MIT, GitHub)](https://github.com/getaskclaw/inference-waste-probe): Single-file Python 3.9+ stdlib script (also mirrored at https://askclaw.dev/probe/inference_waste_probe.py) that streams OpenAI, Anthropic, LiteLLM, Bedrock, Vertex AI, and Langfuse JSONL logs locally inside your VPC without emitting raw prompts.

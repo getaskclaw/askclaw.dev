@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { route } from '../../../utils/route';
+---
+
+<BaseLayout
+  lang="zh-CN"
+  title="实测：Gemini 4 Carbon 在 Antigravity Ultra 20x 池里按官方 API 价 3 倍扣额度 — AskClaw"
+  description="在独享 Google AI Ultra 20x 账号上完成 5 组 17 位小数单轮隔离测试与 6 天 13,284 轮日志反验：5 小时池精确为 $600、周池 $2,400，Neon 与 Helium 按 1.0x 扣额，Carbon 按 3.0x（$12/$0.60/$60）扣额。"
+  canonicalPath="/notes/antigravity-carbon-3x-quota/"
+  ogType="article"
+  keywords="Google AI Ultra 20x, Antigravity CLI, Gemini 4 Carbon, Gemini 4 Neon, Gemini Helium, 配额扣减, LLM 成本"
+  schemaType="TechArticle"
+  schemaName="实测：Gemini 4 Carbon 在 Antigravity Ultra 20x 池里按官方 API 价 3 倍扣额度"
+  schemaInLanguage="zh-CN"
+>
+  <div class="wrap">
+    <article class="note-article">
+      <header class="note-head">
+        <p class="eyebrow">
+          <a href={route('/notes/')}>AskClaw / 随笔</a>
+          <span class="lang-switch"> &middot; <a href={route('/en/notes/antigravity-carbon-3x-quota/')}>English</a></span>
+        </p>
+        <h1>实测：Gemini 4 Carbon 在 Antigravity Ultra 20x 池里按 3 倍 API 价扣额度</h1>
+        <p class="note-meta">AskClaw 工程实测 &middot; 2026-12-24 &middot; 独享 Google AI Ultra 20x 账号 &middot; 5 组单轮隔离标定 + 6 天 13,284 轮全量日志反验</p>
+        <p class="tldr">
+          <b>核心结论。</b>官方付费 API 标价里，Gemini 4 Carbon 是 <b>$4 / $20</b>（输入 / 输出 per 1M），表面只比 Neon（<b>$3 / $15</b>）贵三分之一。但在 <b>Google AI Ultra 20x 订阅的 Antigravity CLI</b> 额度池里，读 17 位小数余额做隔离实测发现：Neon 和 Helium 按 <b>1.000x</b> 官方 API 价扣减，反推出 5 小时池正好是 <b>$600</b>、周池正好是 <b>$2,400</b>（精确 4.000x）；而 <b>Carbon 按官方 API 价的 3.000x 扣减</b>，实际池内单价是 <b>$12 输入 / $0.60 缓存读 / $60 输出（含 thinking）</b>。每跑 1 token 的 Carbon，扣掉的周额度是 <b>Neon 的 4 倍、Helium 的 8 倍</b>。
+        </p>
+      </header>
+
+      <section class="kpi-strip" aria-label="关键实测指标">
+        <div class="kpi-item">
+          <span class="kpi-label">Ultra 20x 5h / 周池上限</span>
+          <span class="kpi-val">$600 / $2,400</span>
+          <span class="kpi-sub">精确 4.000x 倍率</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Carbon AGY 池倍率</span>
+          <span class="kpi-val danger">3.000x</span>
+          <span class="kpi-sub">两组独立实测均 2.9999x</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Carbon 相对 Neon / Helium</span>
+          <span class="kpi-val danger">4.0x / 8.0x</span>
+          <span class="kpi-sub">$12/$60 对 $3/$15 与 $1.5/$7.5</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">6 天 1.3 万轮闭合检验</span>
+          <span class="kpi-val ok">$2,383</span>
+          <span class="kpi-sub">与 $2,400 误差仅 0.7%</span>
+        </div>
+      </section>
+
+      <h2>1. 五组单轮隔离标定（17 位 float64 余额实读）</h2>
+      <p>
+        在独享 Ultra 20x 账号无并发任务时，前后读取 <code>agy usage --json</code> 返回的 17 位小数 <code>remaining_fraction</code>（确保连续两次读数完全静止再执行），中间分别跑 5 组独立加盐、零缓存读（<code>cache_read_tokens = 0</code>）的单轮请求，直接拿日志精确 token 数对照真实扣减比例：
+      </p>
+
+      <div class="table-wrap" role="region" aria-label="五组隔离单轮标定数据" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>实测组</th>
+              <th>模型</th>
+              <th class="num">输入 / 输出</th>
+              <th class="num">官方 API 价 (1x)</th>
+              <th class="num">实扣 &Delta;5h</th>
+              <th class="num">实扣 &Delta;周</th>
+              <th class="num">&Delta;5h / &Delta;周</th>
+              <th class="num">折算池扣额 (@ $600)</th>
+              <th class="num">实扣 / API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="model-code">neon_in</td>
+              <td class="model-code">gemini-4-neon-high</td>
+              <td class="num">57,409 / 92</td>
+              <td class="num">$0.173607</td>
+              <td class="num">0.00028938</td>
+              <td class="num">0.00007235</td>
+              <td class="num">4.0000x</td>
+              <td class="num">$0.173628</td>
+              <td class="num val-ok">1.0001x</td>
+            </tr>
+            <tr>
+              <td class="model-code">helium_in</td>
+              <td class="model-code">gemini-helium-high</td>
+              <td class="num">57,403 / 53</td>
+              <td class="num">$0.086502</td>
+              <td class="num">0.00014418</td>
+              <td class="num">0.00003605</td>
+              <td class="num">4.0000x</td>
+              <td class="num">$0.086510</td>
+              <td class="num val-ok">1.0001x</td>
+            </tr>
+            <tr>
+              <td class="model-code">neon_out</td>
+              <td class="model-code">gemini-4-neon-high</td>
+              <td class="num">16,480 / 11,948</td>
+              <td class="num">$0.228660</td>
+              <td class="num">0.00038111</td>
+              <td class="num">0.00009528</td>
+              <td class="num">4.0000x</td>
+              <td class="num">$0.228667</td>
+              <td class="num val-ok">1.0000x</td>
+            </tr>
+            <tr>
+              <td class="model-code">carbon_in #1</td>
+              <td class="model-code">gemini-4-carbon-high</td>
+              <td class="num">57,398 / 109</td>
+              <td class="num">$0.231772</td>
+              <td class="num">0.00115883</td>
+              <td class="num">0.00028971</td>
+              <td class="num">4.0000x</td>
+              <td class="num mult-hi">$0.695300</td>
+              <td class="num mult-hi">2.9999x</td>
+            </tr>
+            <tr>
+              <td class="model-code">carbon_in #2</td>
+              <td class="model-code">gemini-4-carbon-high</td>
+              <td class="num">40,210 / 188</td>
+              <td class="num">$0.164600</td>
+              <td class="num">0.00082296</td>
+              <td class="num">0.00020576</td>
+              <td class="num">3.9997x</td>
+              <td class="num mult-hi">$0.493777</td>
+              <td class="num mult-hi">2.9999x</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. 6 天 13,284 轮全量日志闭合反验</h2>
+      <p>
+        同一台独享号过去 6 天共跑了 <b>13,284 轮</b>（扣掉 <b>76.5%</b> 周额度）。以前按 Carbon 原价（1x）算，总消耗只有 $1,233，反推周池缩水成 $1,612；把 Carbon 改成 3x 后，总消耗变成 <b>$1,823.98</b>，除以 76.5% 恰好等于 <b>$2,383</b>，与 $2,400 周池误差仅 <b>0.7%</b>。
+      </p>
+      <p>
+        这 6 天里 Carbon 只占 <b>16.7% 的轮次</b>（2,221 轮），但因为 3x 权重加上长 thinking 输出（5.96M 输出、312M 缓存读），实际吃掉了 <b>48.6% 的周池消耗</b>（$886），超过了 9,589 轮 Neon 的总和（$844，占 46.3%）。
+      </p>
+
+      <h2>3. 适用边界与日常分配</h2>
+      <p class="scope-note">
+        <b>口径说明：</b>上述 3.0x 权重针对 <b>Google AI Ultra 20x 订阅内的 Antigravity CLI 额度池</b>（2026-12-24 实测）。官方付费 Gemini API 仍按 $4 输入 / $0.20 缓存读 / $20 输出计费，不受此 3x 影响。另外请求进行中可能出现约 0.3% 周桶的临时预扣，待该轮完成后自动退回。
+      </p>
+      <p>
+        日常改代码、查库、跑单测切回 <b>Neon</b>（同 token 省 75% 额度）或快循环 <b>Helium</b>（停顿 &lt;60 秒时省 87.5%）；把 AGY 里的 <b>Carbon</b> 留给最硬的架构评审和疑难排错。如果要大批量跑 Carbon，走付费 API 原价 $4/$20 反而更划算。
+      </p>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .note-article { max-width: 820px; padding: 36px 0 72px; }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--teal-dark); }
+  .eyebrow a { color: var(--teal-dark); text-decoration: none; }
+  .eyebrow a:hover { text-decoration: underline; }
+  .lang-switch { font-weight: 600; }
+  .note-head h1 { font-size: clamp(1.65rem, 3.6vw, 2.15rem); line-height: 1.25; letter-spacing: -0.02em; margin: 12px 0 0; }
+  .note-meta { color: var(--sub); font-size: 13.5px; margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 20px; margin: 22px 0 24px; font-size: 15.5px; line-height: 1.7;
+  }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+  .kpi-item { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .kpi-label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+  .kpi-val { display: block; font-size: 21px; line-height: 1.2; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi-val.danger { color: #b42318; }
+  .kpi-val.ok { color: #065f46; }
+  .kpi-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+  .note-article h2 { font-size: 21px; line-height: 1.35; margin: 34px 0 12px; }
+  .note-article p { margin: 14px 0; line-height: 1.78; font-size: 15.5px; }
+  .scope-note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 13px 16px; font-size: 14px !important; line-height: 1.65 !important; color: var(--sub);
+  }
+  .scope-note b { color: var(--ink); }
+  .note-article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em; background: rgba(23, 36, 43, 0.06); padding: 1px 5px; border-radius: 4px; color: var(--ink);
+  }
+
+  .table-wrap { margin: 18px 0 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: rgba(11, 124, 136, 0.05); font-size: 12px; font-weight: 700; color: var(--sub); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .model-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .mult-hi { color: #b42318; font-weight: 700; }
+  .val-ok { color: #065f46; font-weight: 700; }
+
+  @media (max-width: 720px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .note-article { padding: 28px 0 56px; }
+    th, td { padding: 9px 10px; font-size: 13px; }
+  }
+  @media (max-width: 440px) {
+    .kpi-strip { grid-template-columns: 1fr; }
+  }
+</style>

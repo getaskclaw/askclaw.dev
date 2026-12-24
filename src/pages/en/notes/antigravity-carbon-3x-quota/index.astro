@@ -1,0 +1,346 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { route } from '../../../../utils/route';
+---
+
+<BaseLayout
+  lang="en"
+  title="Gemini 4 Carbon Counts at 3.0x API Price Inside Antigravity Ultra 20x | AskClaw Notes"
+  description="Five isolated single-turn tests and 13,284 real turns on a solo Google AI Ultra 20x account show Antigravity CLI caps of $600 (5h) and $2,400 (weekly), with Neon and Helium at 1.0x API price and Carbon at 3.0x ($12/$0.60/$60 per 1M)."
+  canonicalPath="/en/notes/antigravity-carbon-3x-quota/"
+  ogType="article"
+  keywords="Google AI Ultra 20x, Antigravity CLI, Gemini 4 Carbon, Gemini 4 Neon, Gemini Helium, quota math, LLM cost, agent tokens"
+  schemaType="TechArticle"
+  schemaName="Gemini 4 Carbon Counts at 3.0x API Price Inside Antigravity Ultra 20x"
+  schemaInLanguage="en"
+>
+  <div class="wrap">
+    <article class="note-article">
+      <header class="note-head">
+        <p class="eyebrow">
+          <a href={route('/en/notes/')}>AskClaw / NOTES</a>
+          <span class="lang-switch"> &middot; <a href={route('/notes/antigravity-carbon-3x-quota/')}>中文版</a></span>
+        </p>
+        <h1>Gemini 4 Carbon Counts at 3.0x API Price Inside Antigravity Ultra 20x</h1>
+        <p class="note-meta">AskClaw Engineering Notes &middot; 2026-12-24 &middot; Solo Google AI Ultra 20x account &middot; 5 isolated single-turn checks + 13,284 turns over 6 days</p>
+        <p class="tldr">
+          <b>Short answer.</b> On the paid Gemini Developer API, Gemini 4 Carbon lists at <b>$4 / $20</b> per 1M tokens (input / output), only <b>1.33x</b> Gemini 4 Neon (<b>$3 / $15</b>). Inside the <b>Google AI Ultra 20x Antigravity CLI</b> subscription pool, isolated 17-digit quota measurements show a different rule: Neon and Helium deduct at <b>1.000x</b> their API price against an exact <b>$600</b> 5-hour cap and <b>$2,400</b> weekly cap (4.000x), while <b>Carbon deducts at 3.000x</b> its API price (<b>$12 input / $0.60 cache read / $60 output</b>). Per token inside the pool, Carbon drains quota <b>4.0x faster than Neon</b> and <b>8.0x faster than Helium</b>.
+        </p>
+      </header>
+
+      <section class="kpi-strip" aria-label="Key calibration numbers">
+        <div class="kpi-item">
+          <span class="kpi-label">Ultra 20x 5h / Weekly Cap</span>
+          <span class="kpi-val">$600 / $2,400</span>
+          <span class="kpi-sub">Exact 4.000x ratio</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Carbon Pool Multiplier</span>
+          <span class="kpi-val danger">3.000x</span>
+          <span class="kpi-sub">2.9999x across 2 solo runs</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Carbon vs Neon / Helium</span>
+          <span class="kpi-val danger">4.0x / 8.0x</span>
+          <span class="kpi-sub">$12/$60 vs $3/$15 &amp; $1.5/$7.5</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">6-Day Ledger Check</span>
+          <span class="kpi-val ok">$2,383</span>
+          <span class="kpi-sub">0.7% off $2,400 (13,284 turns)</span>
+        </div>
+      </section>
+
+      <figure class="chart-fig">
+        <p class="chart-title">Effective Quota Pool Rate per 1M Output Tokens (Including Thinking)</p>
+        <p class="chart-sub">Official paid API list price vs. measured Antigravity Ultra 20x subscription pool deduction</p>
+        <svg class="chart-svg" viewBox="0 0 720 215" role="img" aria-label="Bar chart comparing API price and Antigravity pool price for Helium, Neon, and Carbon">
+          <line x1="165" y1="22" x2="165" y2="178" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="255" y1="22" x2="255" y2="178" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="345" y1="22" x2="345" y2="178" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="435" y1="22" x2="435" y2="178" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="525" y1="22" x2="525" y2="178" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="615" y1="22" x2="615" y2="178" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+
+          <text x="155" y="47" text-anchor="end" font-size="13" font-weight="600" fill="#17242b">Gemini Helium</text>
+          <rect x="165" y="30" width="56" height="13" rx="3" fill="#94a3b8" />
+          <text x="227" y="41" font-size="12" fill="#475569">API $7.50</text>
+          <rect x="165" y="46" width="56" height="13" rx="3" fill="#0f766e" />
+          <text x="227" y="57" font-size="12" font-weight="600" fill="#0f766e">AGY Pool $7.50 (1.0x)</text>
+
+          <text x="155" y="102" text-anchor="end" font-size="13" font-weight="600" fill="#17242b">Gemini 4 Neon</text>
+          <rect x="165" y="85" width="112" height="13" rx="3" fill="#94a3b8" />
+          <text x="283" y="96" font-size="12" fill="#475569">API $15.00</text>
+          <rect x="165" y="101" width="112" height="13" rx="3" fill="#1d4ed8" />
+          <text x="283" y="112" font-size="12" font-weight="600" fill="#1d4ed8">AGY Pool $15.00 (1.0x)</text>
+
+          <text x="155" y="157" text-anchor="end" font-size="13" font-weight="700" fill="#17242b">Gemini 4 Carbon</text>
+          <rect x="165" y="140" width="150" height="13" rx="3" fill="#94a3b8" />
+          <text x="321" y="151" font-size="12" fill="#475569">API $20.00</text>
+          <rect x="165" y="156" width="450" height="13" rx="3" fill="#b42318" />
+          <text x="621" y="167" font-size="12" font-weight="700" fill="#b42318">$60.00 (3.0x)</text>
+
+          <text x="165" y="198" text-anchor="middle" font-size="11.5" fill="#64748b">$0</text>
+          <text x="255" y="198" text-anchor="middle" font-size="11.5" fill="#64748b">$12</text>
+          <text x="345" y="198" text-anchor="middle" font-size="11.5" fill="#64748b">$24</text>
+          <text x="435" y="198" text-anchor="middle" font-size="11.5" fill="#64748b">$36</text>
+          <text x="525" y="198" text-anchor="middle" font-size="11.5" fill="#64748b">$48</text>
+          <text x="615" y="198" text-anchor="middle" font-size="11.5" fill="#64748b">$60 / 1M</text>
+        </svg>
+        <figcaption>Scale: output price per 1M tokens (input scales identically: Helium $1.50, Neon $3.00, Carbon $4.00 API vs. $12.00 AGY pool).</figcaption>
+      </figure>
+
+      <h2>1. Five isolated single-turn checks</h2>
+      <p>
+        Antigravity CLI's <code>agy usage --json</code> exposes full IEEE-754 float64 <code>remaining_fraction</code> values for both the 5-hour bucket (<code>gemini-5h</code>) and the 7-day bucket (<code>gemini-weekly</code>). On an idle solo Ultra 20x account with zero concurrent sessions, we ran five fresh salted single-turn calls (<code>cache_read_tokens = 0</code>), waited for consecutive identical readings before and after each call, and matched exact transcript token counts against the fractional drop.
+      </p>
+
+      <div class="table-wrap" role="region" aria-label="Five isolated calibration runs" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Run</th>
+              <th>Model</th>
+              <th class="num">Input / Output</th>
+              <th class="num">API $ (1x)</th>
+              <th class="num">&Delta; 5h Bucket</th>
+              <th class="num">&Delta; Weekly</th>
+              <th class="num">5h / Weekly</th>
+              <th class="num">Pool Charge (@ $600)</th>
+              <th class="num">Pool / API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="model-code">neon_in</td>
+              <td class="model-code">gemini-4-neon-high</td>
+              <td class="num">57,409 / 92</td>
+              <td class="num">$0.173607</td>
+              <td class="num">0.00028938</td>
+              <td class="num">0.00007235</td>
+              <td class="num">4.0000x</td>
+              <td class="num">$0.173628</td>
+              <td class="num val-ok">1.0001x</td>
+            </tr>
+            <tr>
+              <td class="model-code">helium_in</td>
+              <td class="model-code">gemini-helium-high</td>
+              <td class="num">57,403 / 53</td>
+              <td class="num">$0.086502</td>
+              <td class="num">0.00014418</td>
+              <td class="num">0.00003605</td>
+              <td class="num">4.0000x</td>
+              <td class="num">$0.086510</td>
+              <td class="num val-ok">1.0001x</td>
+            </tr>
+            <tr>
+              <td class="model-code">neon_out</td>
+              <td class="model-code">gemini-4-neon-high</td>
+              <td class="num">16,480 / 11,948</td>
+              <td class="num">$0.228660</td>
+              <td class="num">0.00038111</td>
+              <td class="num">0.00009528</td>
+              <td class="num">4.0000x</td>
+              <td class="num">$0.228667</td>
+              <td class="num val-ok">1.0000x</td>
+            </tr>
+            <tr>
+              <td class="model-code">carbon_in #1</td>
+              <td class="model-code">gemini-4-carbon-high</td>
+              <td class="num">57,398 / 109</td>
+              <td class="num">$0.231772</td>
+              <td class="num">0.00115883</td>
+              <td class="num">0.00028971</td>
+              <td class="num">4.0000x</td>
+              <td class="num mult-hi">$0.695300</td>
+              <td class="num mult-hi">2.9999x</td>
+            </tr>
+            <tr>
+              <td class="model-code">carbon_in #2</td>
+              <td class="model-code">gemini-4-carbon-high</td>
+              <td class="num">40,210 / 188</td>
+              <td class="num">$0.164600</td>
+              <td class="num">0.00082296</td>
+              <td class="num">0.00020576</td>
+              <td class="num">3.9997x</td>
+              <td class="num mult-hi">$0.493777</td>
+              <td class="num mult-hi">2.9999x</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Every Neon and Helium run lands on the exact same bucket caps: <b>$599.93 to $599.98</b> for the 5-hour window and <b>$2,399.71 to $2,399.92</b> for the weekly window. Both independent Carbon runs land at <b>2.9999x</b> their $4/$20 API price (effective <b>$11.9994 to $11.9997</b> per 1M input tokens).
+      </p>
+
+      <h2>2. Cross-check against 13,284 real turns over 6 days</h2>
+      <p>
+        Single-turn input tests alone do not prove that Carbon's output and cache-read tokens also carry the 3.0x weight. To check full mixed workloads (including heavy thinking output, &gt;200K prompts, and compaction checkpoints), we summed all <b>13,284 turns</b> logged on the same solo Ultra 20x account over 6 days:
+      </p>
+
+      <div class="table-wrap" role="region" aria-label="Six-day full ledger check" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Model Family</th>
+              <th class="num">Turns</th>
+              <th class="num">Turn Share</th>
+              <th class="num">At 1x API Price</th>
+              <th class="num">At AGY Pool Rate</th>
+              <th class="num">Pool Burn Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="model-code">gemini-4-carbon</td>
+              <td class="num">2,221</td>
+              <td class="num">16.7%</td>
+              <td class="num">$295.33</td>
+              <td class="num mult-hi">$886.00</td>
+              <td class="num mult-hi">48.6%</td>
+            </tr>
+            <tr>
+              <td class="model-code">gemini-4-neon</td>
+              <td class="num">9,589</td>
+              <td class="num">72.2%</td>
+              <td class="num">$844.00</td>
+              <td class="num">$844.00</td>
+              <td class="num">46.3%</td>
+            </tr>
+            <tr>
+              <td class="model-code">gemini-helium</td>
+              <td class="num">1,447</td>
+              <td class="num">10.9%</td>
+              <td class="num">$93.85</td>
+              <td class="num">$93.85</td>
+              <td class="num">5.1%</td>
+            </tr>
+            <tr>
+              <td class="model-code">Other / hydrogen</td>
+              <td class="num">27</td>
+              <td class="num">0.2%</td>
+              <td class="num">$0.13</td>
+              <td class="num">$0.13</td>
+              <td class="num">&lt;0.1%</td>
+            </tr>
+            <tr>
+              <td><b>Total (76.5% weekly used)</b></td>
+              <td class="num"><b>13,284</b></td>
+              <td class="num"><b>100%</b></td>
+              <td class="num"><b>$1,233.31</b> (implies $1,612 cap)</td>
+              <td class="num val-ok"><b>$1,823.98</b> (implies $2,383 cap)</td>
+              <td class="num"><b>100%</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Under 1x API pricing, 76.5% of the weekly bucket looked like only $1,233 (implying a shrinking $1,612 weekly cap). Applying the measured 3.0x multiplier to Carbon brings the 6-day total to <b>$1,823.98</b>, which divides by 76.5% to <b>$2,383</b> &mdash; within <b>0.7%</b> of the $2,400 weekly cap. Because Carbon's 6-day ledger is mostly output and cache reads (5.96M output tokens and 312M cache-read tokens), the ledger only closes to $2,400 when input, cache read, and output all scale at 3.0x.
+      </p>
+
+      <h2>3. Scope limits and practical routing split</h2>
+      <p class="scope-note">
+        <b>Scope note.</b> These numbers apply to the <b>Google AI Ultra 20x Antigravity CLI subscription pool</b> as observed on 2026-12-24. They do <b>not</b> change paid Gemini Developer API billing, where Carbon remains $4 input / $0.20 cache read / $20 output per 1M tokens. Google may adjust subscription pool weights without notice. We also observed temporary in-flight quota holds (~0.3% weekly) that refund once a turn completes, so single snapshots taken mid-turn can jitter slightly.
+      </p>
+      <p>
+        In day-to-day coding loops, the split is straightforward: keep routine coding, repo search, and test runs on <b>Neon</b> (4x cheaper per token in the pool) or fast-loop <b>Helium</b> (8x cheaper when inter-turn gaps stay under 60 seconds). Reserve <b>Carbon</b> inside Antigravity for hard architecture reviews and deep debugging, or route heavy Carbon batch workloads through the paid Gemini API at its $4/$20 standard rate instead of burning subscription quota at $12/$60 equivalent.
+      </p>
+
+      <aside class="note-cta" aria-label="Related AskClaw notes and tools">
+        <h2>Related Notes &amp; Offline Cost Tools</h2>
+        <p>
+          Explore our other production billing checks or run our offline stdlib probe inside your own VPC without sending raw prompts.
+        </p>
+        <div class="cta-links">
+          <a class="cta-btn" href={route('/en/notes/realized-agent-spend-and-silent-diffs/')}>Read the $39.1M Agent Spend Check</a>
+          <a class="cta-btn-sec" href={route('/en/notes/prompt-cache-misses/')}>Prompt Cache Misses (3.05B Tokens)</a>
+          <a class="cta-text-link" href="https://github.com/getaskclaw/inference-waste-probe">inference-waste-probe (MIT) &rarr;</a>
+        </div>
+        <p class="cta-footnote">Spending $30k+/mo on Bedrock, Vertex AI, Anthropic, or OpenAI? See the <a href={route('/en/#cost-cut')}>free 24h same-DPA waste check</a>.</p>
+      </aside>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .note-article { max-width: 820px; padding: 36px 0 72px; }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); }
+  .eyebrow a { color: var(--teal-dark); text-decoration: none; }
+  .eyebrow a:hover { text-decoration: underline; }
+  .lang-switch { font-weight: 600; text-transform: none; letter-spacing: 0; }
+  .note-head h1 { font-size: clamp(1.75rem, 3.8vw, 2.25rem); line-height: 1.22; letter-spacing: -0.025em; margin: 12px 0 0; }
+  .note-meta { color: var(--sub); font-size: 13.5px; margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 20px; margin: 22px 0 24px; font-size: 15.5px; line-height: 1.65;
+  }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+  .kpi-item { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .kpi-label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+  .kpi-val { display: block; font-size: 21px; line-height: 1.2; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi-val.danger { color: #b42318; }
+  .kpi-val.ok { color: #065f46; }
+  .kpi-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+  .chart-fig { margin: 0 0 28px; padding: 18px 20px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .chart-title { margin: 0 0 4px !important; font-size: 15.5px !important; font-weight: 700; color: var(--ink); }
+  .chart-sub { margin: 0 0 12px !important; font-size: 13.5px !important; color: var(--sub); }
+  .chart-svg { display: block; width: 100%; height: auto; }
+  .chart-fig figcaption { color: var(--sub); font-size: 12.5px; line-height: 1.5; margin-top: 10px; }
+
+  .note-article h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; margin: 36px 0 12px; }
+  .note-article p { margin: 14px 0; line-height: 1.72; font-size: 15.5px; }
+  .scope-note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 13px 16px; font-size: 14px !important; line-height: 1.6 !important; color: var(--sub);
+  }
+  .scope-note b { color: var(--ink); }
+  .note-article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em; background: rgba(23, 36, 43, 0.06); padding: 1px 5px; border-radius: 4px; color: var(--ink);
+  }
+
+  .table-wrap { margin: 18px 0 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: rgba(11, 124, 136, 0.05); font-size: 12px; font-weight: 700; color: var(--sub); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .model-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .mult-hi { color: #b42318; font-weight: 700; }
+  .val-ok { color: #065f46; font-weight: 700; }
+
+  .note-cta {
+    margin-top: 38px; padding: 22px 24px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--teal);
+  }
+  .note-cta h2 { margin: 0 0 12px; font-size: 19px; }
+  .note-cta p { font-size: 14.5px; margin: 0 0 12px; color: var(--ink); line-height: 1.65; }
+  .cta-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 12px; }
+  .cta-btn {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 700;
+    background: var(--teal-dark); color: #fff; text-decoration: none;
+  }
+  .cta-btn:hover { text-decoration: none; background: #096670; }
+  .cta-btn-sec {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--line); background: transparent; color: var(--ink); text-decoration: none;
+  }
+  .cta-btn-sec:hover { text-decoration: none; border-color: var(--teal); }
+  .cta-text-link { font-size: 14px; font-weight: 600; color: var(--teal-dark); }
+  .cta-footnote { margin: 0 !important; font-size: 12.5px !important; color: var(--sub) !important; }
+
+  @media (max-width: 720px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .note-article { padding: 28px 0 56px; }
+    .note-cta { padding: 18px; }
+    th, td { padding: 9px 10px; font-size: 13px; }
+  }
+  @media (max-width: 440px) {
+    .kpi-strip { grid-template-columns: 1fr; }
+  }
+</style>
